@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "scope": { "day": "Day03", "lop": null, "lop_synthetic": false, "hoc_vien": null, "luot": null, "sai": null, "so_cau": null, "mau_nho": false },
+  "items": [
+    { "ref": "d03-on-tong-5-diem", "kc_code": "agentic_fit_scoring_decision", "sai": 12, "n": 20, "pct": 60.0, "mau_nho": false }
+  ],
+  "draft": {
+    "model": "mock",
+    "citation_check": "khop",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "Chấm điểm mức phù hợp để dùng agent",
+        "minutes": 5,
+        "refs": ["d03-on-tong-5-diem"],
+        "fix": "Làm mẫu chấm một bài toán theo thang 5 điểm ngay trên bảng, nói to lý do của từng điểm.",
+        "quick_check": "Cho một bài toán mới, mỗi người giơ số điểm bằng ngón tay.",
+        "hypothesis": "Có thể học viên cộng điểm đúng nhưng chọn sai ngưỡng quyết định. Cần hỏi lại lớp."
+      }
+    ]
+  }
+}

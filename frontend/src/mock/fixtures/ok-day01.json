@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "scope": { "day": "Day01", "lop": null, "lop_synthetic": false, "hoc_vien": null, "luot": 614, "sai": 71, "so_cau": null, "mau_nho": false },
+  "items": [
+    { "ref": "d01-on-chatbot-la-ung-dung", "kc_code": null, "sai": 16, "n": 41, "pct": 39.0, "mau_nho": false }
+  ],
+  "draft": {
+    "model": "mock",
+    "citation_check": "khop",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "“Chatbot là một ứng dụng”",
+        "minutes": 4,
+        "refs": ["d01-on-chatbot-la-ung-dung"],
+        "fix": "Nhắc lại ranh giới giữa model và ứng dụng bọc quanh model, kèm một ví dụ quen thuộc.",
+        "quick_check": "Đưa 3 sản phẩm, hỏi lớp phần nào là model, phần nào là ứng dụng.",
+        "hypothesis": "Có thể học viên coi chatbot và model là một. Cần hỏi lại lớp."
+      }
+    ]
+  }
+}

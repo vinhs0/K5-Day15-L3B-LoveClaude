@@ -1,0 +1,5 @@
+{
+  "_nguon": "synthetic — data BTC không có cột lớp (data/DATA_CARD.md Dataset 3). Mã H201/H202 là mã ví dụ, chưa xác nhận là mã lớp thật.",
+  "synthetic": true,
+  "classes": ["H201", "H202"]
+}

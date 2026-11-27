@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "scope": { "day": "Day05", "lop": null, "lop_synthetic": false, "hoc_vien": null, "luot": null, "sai": null, "so_cau": null, "mau_nho": false },
+  "items": [
+    { "ref": "d05-on-cot-canvas", "kc_code": "ai_product_canvas", "sai": 12, "n": 15, "pct": 80.0, "mau_nho": false }
+  ],
+  "draft": {
+    "model": "mock",
+    "citation_check": "khop",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "Các cột của AI Product Canvas",
+        "minutes": 5,
+        "refs": ["d05-on-cot-canvas"],
+        "fix": "Điền nhanh một canvas mẫu cùng lớp, dừng ở cột nhiều người chọn sai để so hai cách điền.",
+        "quick_check": "Đọc một câu mô tả, hỏi lớp câu đó thuộc cột nào của canvas.",
+        "hypothesis": "12/15 sai là rất cao — có thể đề bài hoặc tên cột gây nhầm, không hẳn do học viên chưa học. Cần hỏi lại lớp."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "scope": { "day": "Day07", "lop": null, "lop_synthetic": false, "hoc_vien": null, "luot": null, "sai": null, "so_cau": null, "mau_nho": false },
+  "items": [
+    { "ref": "d07-on-mo-ta-tool", "kc_code": null, "sai": 6, "n": 10, "pct": 60.0, "mau_nho": false },
+    { "ref": "d07-on-skill-ba-muc", "kc_code": null, "sai": 5, "n": 10, "pct": 50.0, "mau_nho": false }
+  ],
+  "draft": {
+    "model": "mock",
+    "citation_check": "khop",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "Viết mô tả tool",
+        "minutes": 4,
+        "refs": ["d07-on-mo-ta-tool"],
+        "fix": "So hai mô tả tool, một mơ hồ và một rõ ràng; hỏi lớp model sẽ chọn sai ở bản nào.",
+        "quick_check": "Cho một mô tả tool, lớp sửa lại trong 1 phút.",
+        "hypothesis": "Có thể học viên chưa thấy mô tả tool ảnh hưởng tới việc model chọn tool. Cần hỏi lại lớp."
+      },
+      {
+        "id": "g2",
+        "title": "Ba mức của skill",
+        "minutes": 3,
+        "refs": ["d07-on-skill-ba-muc"],
+        "fix": "Vẽ lại ba mức trên bảng, mỗi mức một ví dụ ngắn.",
+        "quick_check": "Đọc 3 tình huống, lớp ghép mỗi tình huống với một mức.",
+        "hypothesis": "Có thể học viên nhầm thứ tự hai mức giữa. Cần hỏi lại lớp."
+      }
+    ]
+  }
+}

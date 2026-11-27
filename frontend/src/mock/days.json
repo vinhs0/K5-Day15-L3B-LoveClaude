@@ -1,0 +1,18 @@
+{
+  "_nguon": "Day01–Day13 có dữ liệu (data BTC answers.csv). luot = lượt trả lời lần đầu có chấm, chỉ điền khi spec.md / benchmark đã có số; null = bản mock chưa có số. mau_nho: spec.md §1 (Day09–Day13 mọi câu N < 10).",
+  "days": [
+    { "day": "Day01", "has_data": true, "luot": 614, "mau_nho": false },
+    { "day": "Day02", "has_data": true, "luot": null, "mau_nho": false },
+    { "day": "Day03", "has_data": true, "luot": null, "mau_nho": false },
+    { "day": "Day04", "has_data": true, "luot": 382, "mau_nho": false },
+    { "day": "Day05", "has_data": true, "luot": null, "mau_nho": false },
+    { "day": "Day06", "has_data": true, "luot": 114, "mau_nho": false },
+    { "day": "Day07", "has_data": true, "luot": null, "mau_nho": false },
+    { "day": "Day08", "has_data": true, "luot": null, "mau_nho": false },
+    { "day": "Day09", "has_data": true, "luot": null, "mau_nho": true },
+    { "day": "Day10", "has_data": true, "luot": 53, "mau_nho": true },
+    { "day": "Day11", "has_data": true, "luot": null, "mau_nho": true },
+    { "day": "Day12", "has_data": true, "luot": null, "mau_nho": true },
+    { "day": "Day13", "has_data": true, "luot": 29, "mau_nho": true }
+  ]
+}

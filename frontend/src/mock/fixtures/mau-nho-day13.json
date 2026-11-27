@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "scope": { "day": "Day13", "lop": null, "lop_synthetic": false, "hoc_vien": null, "luot": 29, "sai": 12, "so_cau": null, "mau_nho": true },
+  "items": [
+    { "ref": "d13-on-chi-phi-viec-xong", "kc_code": null, "sai": 2, "n": 2, "pct": 100.0, "mau_nho": true }
+  ],
+  "draft": {
+    "model": "mock",
+    "citation_check": "khop",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "Chi phí cho một việc làm xong",
+        "minutes": 2,
+        "refs": ["d13-on-chi-phi-viec-xong"],
+        "fix": "Chưa đủ bài nộp để kết luận. Dành 2 phút đầu giờ hỏi nhanh lớp về câu này trước khi quyết định có chữa hay không.",
+        "quick_check": "Hỏi lớp: chi phí cho một việc làm xong gồm những phần nào?",
+        "hypothesis": "Chỉ có 2 lượt trả lời — chưa thể coi đây là lỗi chung của lớp."
+      }
+    ]
+  }
+}

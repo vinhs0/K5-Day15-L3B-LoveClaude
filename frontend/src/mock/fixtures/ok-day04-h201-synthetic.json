@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "scope": { "day": "Day04", "lop": "H201", "lop_synthetic": true, "hoc_vien": 19, "luot": 190, "sai": 30, "so_cau": 18, "mau_nho": false },
+  "items": [
+    { "ref": "d04-on-cot-hai", "kc_code": null, "sai": 6, "n": 14, "pct": 42.9, "mau_nho": false },
+    { "ref": "d04-on-phan-constraints", "kc_code": null, "sai": 4, "n": 13, "pct": 30.8, "mau_nho": false },
+    { "ref": "lab:d04-lab-soi-system-prompt:xep-phan", "kc_code": null, "sai": 3, "n": 4, "pct": 75.0, "mau_nho": true }
+  ],
+  "draft": {
+    "model": "mock",
+    "citation_check": "khop",
+    "groups": [
+      {
+        "id": "g1",
+        "title": "Câu ôn “cột hai”",
+        "minutes": 4,
+        "refs": ["d04-on-cot-hai"],
+        "fix": "Chiếu lại câu, cho lớp chọn lại trong 30 giây rồi mới mở đáp án. Đi qua từng lựa chọn sai: lựa chọn đó thiếu điều kiện gì.",
+        "quick_check": "Đưa một ví dụ mới cùng dạng, cả lớp giơ tay chọn đáp án.",
+        "hypothesis": "Có thể học viên đọc nhầm vai trò của cột thứ hai trong bài ôn — cần hỏi lại lớp."
+      },
+      {
+        "id": "g2",
+        "title": "Phần constraints trong system prompt",
+        "minutes": 4,
+        "refs": ["d04-on-phan-constraints", "lab:d04-lab-soi-system-prompt:xep-phan"],
+        "fix": "Lấy một system prompt mẫu, cho lớp chỉ ra phần constraints, rồi xếp lại các phần như bài lab.",
+        "quick_check": "Cho 4 câu lệnh rời, hỏi câu nào thuộc phần constraints.",
+        "hypothesis": "Có thể học viên lẫn phần constraints với phần mô tả nhiệm vụ. Câu lab chỉ có 4 lượt trả lời — cần hỏi lại lớp."
+      }
+    ]
+  }
+}
