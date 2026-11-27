@@ -62,28 +62,81 @@ Nguồn mọi số: `evidence/mining/h1-tutor.md`, `h2-quiz.md`, `h3-completion.
 - [sản phẩm / tính năng gần giống]: một điều đáng học · một điều đáng né · mình khác gì
 
 ## §4. Thiết kế *(guide 2.2, 3.2)*
-- **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả):
+- **Bài toán** (KHÔNG chữ AI): Sau mỗi Day, Giảng viên / Key Coach L3 cần biết học viên của cả Day, hoặc của đúng lớp mình dạy, hay sai câu nào, để chữa vào buổi sau. Hiện họ chỉ thấy điểm tổng, hoặc phải tự lọc từng dòng bài nộp. Riêng Day04 đã có 61 lượt sai ngay lần đầu, trên 382 lượt trả lời lần đầu của 38 học viên, rải trên nhiều câu (`answers.csv`: câu có chấm đúng/sai, `lan_thu = 1`). Tự đọc rồi gom thành vài lỗi chung thì tốn thời gian, nên buổi sau hoặc chữa dàn trải, hoặc bỏ sót lỗi mà cả lớp cùng mắc.
+- **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả): *Một Giảng viên / Key Coach L3 · gõ "tổng hợp câu hỏi học viên hay sai trong Day04, lớp H201" (có thể bỏ phần lớp) · code lấy các câu trả lời sai của Day đó từ `finishForms` (lọc theo lớp nếu có, không có thì lấy mọi lớp), AI **gom câu sai thành nhóm lỗi, xếp nhóm nào cần chữa trước** và gợi ý cách chữa · giảng viên duyệt bản nháp rồi dùng ở đầu buổi sau.*
 - Không làm (≥3 điều):
-- **Sơ đồ** (ảnh / Mermaid / draw.io): [chèn ở đây]
-- **Hình dạng:** [ ] workflow cố định · [ ] một agent · [ ] nhiều agent — 2 dòng lý do, và vì sao **không** chọn hình dạng phức tạp hơn:
-- **AI dựa vào đâu** — mỗi công cụ (khớp `codebase/tools.py`):
+  1. Không ghi gì vào `finishForms`, chỉ đọc. Không tự gửi bản tổng hợp lên Discord / LMS.
+  2. Không chấm lại, không xếp hạng, không nêu tên học viên. Dữ liệu đưa vào model đã được gộp theo câu và không có mã `L0xxx`.
+  3. Không soạn cả giáo án buổi sau. Chỉ trả danh sách nhóm lỗi, gợi ý chữa và câu kiểm tra nhanh.
+  4. Không trả lời yêu cầu ngoài việc tổng hợp câu sai (giải bài hộ, hỏi kiến thức chung, xem lịch dạy).
+- **Sơ đồ** (Mermaid):
+
+  ```mermaid
+  flowchart TD
+      A(["Giảng viên prompt<br/>tổng hợp câu hỏi học viên hay sai<br/>trong Day04, lớp H201"])
+      B["Model đọc prompt<br/>tách ra: day = Day04 · lớp = H201"]
+      C{"Prompt có lớp?"}
+      Q1[("Query finishForms<br/>Day04 + lọc lớp H201<br/>lấy các câu sai")]
+      Q2[("Query finishForms<br/>Day04, không lọc lớp<br/>lấy tất cả câu sai của hôm đó")]
+      E["LLM tổng hợp câu sai của học viên<br/>gom thành các nhóm lỗi hay gặp"]
+      F["LLM đưa gợi ý chữa<br/>phần cần giảng lại · ví dụ · câu kiểm tra nhanh"]
+      G(["Giảng viên chữa cho học viên<br/>vào buổi sau"])
+
+      A --> B --> C
+      C -- "có" --> Q1
+      C -- "không" --> Q2
+      Q1 --> E
+      Q2 --> E
+      E --> F --> G
+
+      classDef human fill:#e6f4ea,stroke:#188038,color:#000
+      classDef llm fill:#e8f0fe,stroke:#1a73e8,color:#000
+      classDef db fill:#fff4e5,stroke:#e8710a,color:#000
+      class A,G human
+      class B,E,F llm
+      class Q1,Q2 db
+  ```
+
+- **Hình dạng:** [x] workflow cố định · [ ] một agent · [ ] nhiều agent
+  - Lý do: thứ tự bước luôn như nhau (tách Day/lớp → query → kiểm cờ → gộp → LLM tổng hợp → kiểm trích dẫn). Có lớp hay không chỉ đổi điều kiện lọc, theo một quy tắc rõ ràng, nên code rẽ nhánh. Chỉ có **một** việc cần model: gom câu sai thành nhóm lỗi, xếp ưu tiên và viết gợi ý chữa.
+  - Vì sao **không** chọn agent: không có việc nhiều bước mở. Nếu để model tự gọi công cụ thì có thêm chỗ sai: quên lọc lớp, lọc sai lớp, hoặc tự lấy cả Day khi không thấy lớp. Ngoài ra còn tốn token hơn và khó kiểm trong eval.
+- **AI dựa vào đâu** — mỗi công cụ (sẽ viết vào `codebase/tools.py`, hiện file còn công cụ ví dụ `search_example`):
 
   | Công cụ | Input | Output | Tác động ra ngoài? |
   |---|---|---|---|
-  |  |  |  |  |
+  | `get_wrong_answers(day, lop=None)` | `day`: mã `DayNN` (str, bắt buộc) · `lop`: mã lớp (str, tuỳ chọn; `None` = mọi lớp) | Dict gồm: `day`, `lop`, số học viên có nộp, số lượt sai lần đầu, và danh sách câu xếp theo số sai. Mỗi câu có `ref` · `kc_code` · `module_code` · `nguon` · `sai` · `N` · `%`, kèm nội dung câu + đáp án nếu `finishForms` có. Có cờ `du_mau` / `mau_nho` / `khong_co_du_lieu` / `khong_co_lop`. **Không có mã học viên.** | Không (chỉ đọc) |
+  | `list_classes(day)` | `day` | Danh sách mã lớp có bài nộp trong Day đó | Không |
+  | `list_days()` | — | Danh sách Day có dữ liệu (data BTC: Day01–Day13) | Không |
 
-- **Mức tự động:** [ ] AI gợi ý, người quyết · [ ] AI tự làm khi chắc, chuyển người khi không · [ ] AI tự làm — lý do (sai thì ai chịu gì, sửa đắt hay rẻ):
-- **Chỗ chặn rủi ro** (rủi ro lớn nhất của lát cắt bị chặn ở đâu, bằng gì):
+  - Cách đếm: `sai/N` chỉ tính **lần trả lời đầu** (`lan_thu = 1`) của câu có chấm đúng/sai, để một người sai nhiều lần không bị đếm nhiều lần. Ví dụ Day04, mọi lớp: `d04-on-cot-hai` sai 11/27 (40,7%), `d04-on-phan-constraints` sai 9/27 (33,3%), `lab:d04-lab-soi-system-prompt:xep-phan` sai 5/7, câu cuối này rơi vào `mau_nho` *(đếm từ `answers.csv`)*.
+- **Mức tự động:** [x] AI gợi ý, người quyết · [ ] AI tự làm khi chắc, chuyển người khi không · [ ] AI tự làm
+  - Lý do: nếu gom sai hoặc xếp sai ưu tiên, buổi sau sẽ mất thời gian chữa nhầm chỗ, còn lỗi thật thì bị bỏ qua. Giờ học đã mất thì không lấy lại được. Giảng viên là người chịu trách nhiệm buổi dạy. Lúc duyệt, họ thấy `x/N` gốc cạnh mỗi nhóm, nên muốn sửa chỉ cần bỏ hoặc đổi một nhóm.
+- **Chỗ chặn rủi ro** (rủi ro lớn nhất: bản tổng hợp sai đối tượng hoặc bịa ra lỗi không có trong data):
+  - **Lọc lớp bằng code:** `lop` là tham số của query, không giao cho model tự lọc trong văn bản.
+  - **Không lặng lẽ đổi phạm vi:** không thấy lớp thì báo rõ và đưa danh sách lớp có. Hệ thống không tự lấy cả Day, vì nếu vậy giảng viên sẽ tưởng đó là số của lớp mình.
+  - **Gộp trước khi đưa vào model:** model chỉ thấy số theo câu, không có `L0xxx`, nên dù bị dụ cũng không có tên/mã để lộ.
+  - **Code kiểm trích dẫn:** mọi `ref` / `kc_code` / `x/N` trong bản nháp phải khớp output của công cụ. Lệch thì bỏ phần LLM viết, chỉ trả bảng gốc.
+  - **"Vì sao sai" chỉ là giả thuyết:** data cho biết câu nào sai, không cho biết vì sao. Prompt bắt model ghi nguyên nhân là *giả thuyết* và gợi ý giảng viên hỏi lại lớp. Model không được khẳng định "học viên hiểu sai vì X".
 - **Chỗ người duyệt** (việc AI không được tự làm):
+  - Gửi bản tổng hợp lên Discord / LMS hay bất kỳ kênh nào. Hệ thống chỉ trả bản nháp kèm `[Duyệt / Sửa / Bỏ qua]`.
+  - Đổi giáo án, lịch dạy, hay điểm trong `finishForms`.
+  - Đánh giá hay gắn nhãn cá nhân học viên.
 - **Nguyên tắc thiết kế** (≥3, bắt buộc G10):
 
   | Nguyên tắc | Chỗ cụ thể trên sơ đồ / trong bản chạy thử |
   |---|---|
-  | G10 — thu hẹp phạm vi khi không chắc |  |
-  |  |  |
-  |  |  |
+  | G10 — thu hẹp phạm vi khi không chắc | `mau_nho`: code bắt buộc gắn cảnh báo vàng *"Ít bài nộp — nên hỏi nhanh lớp 2 phút trước khi chữa"*. `khong_co_du_lieu`: báo thẳng, không gọi model. `khong_co_lop`: hỏi lại, không tự mở rộng ra cả Day. Trích dẫn lệch: chỉ trả bảng gốc. Ngưỡng `mau_nho` là N < 10 lượt trả lời lần đầu của một câu *(tự đặt; chốt khi xem phân bố N theo Day / lớp)* |
+  | Số phải có nguồn, không để model bịa | `get_wrong_answers` là nguồn sự thật duy nhất. Prompt bắt mỗi nhóm lỗi trích đúng `ref` + `x/N`. Code đối chiếu lại trước khi hiện ra (ô "kiểm trích dẫn") |
+  | AI gợi ý, người quyết | Bản tổng hợp luôn là bản nháp `[Duyệt / Sửa / Bỏ qua]`. Không công cụ nào có tác động ra ngoài |
+  | Ẩn danh từ thiết kế dữ liệu | Code gộp theo câu trước khi gọi model, không có `L0xxx`. Code chặn đầu vào với yêu cầu đòi tên / danh sách học viên (ô đầu tiên trên sơ đồ) |
 
-- Phần nào còn giả (công cụ trả dữ liệu giả, model chế độ giả…) — ghi rõ, không giả làm thật:
+- Phần nào còn giả — ghi rõ, không giả làm thật:
+  - **`finishForms` chưa có trong repo.** Bản chạy thử cho `get_wrong_answers` đọc `data/preclass/answers.csv` (`was_correct = False`) thay cho query thật.
+  - **Data BTC không có cột lớp.** `answers.csv` và `learners.csv` (`hv`, `created_date`) không gắn học viên với lớp. Lớp ở `data/training-ops/` (L3A, L3B, L2A, L2B) là dữ liệu giả của một khoá khác và không nối được với `hv`. Vì vậy **nhánh lọc theo lớp chưa chạy được trên data thật**. Cần bảng `hv → lop` từ BTC / giảng viên, hoặc một bảng gán lớp tự dựng gắn nhãn `synthetic` và ghi vào `data/DATA_CARD.md`. "H201" là mã ví dụ, chưa xác nhận là mã lớp thật.
+  - **Data chỉ có mã câu `ref`** (vd `d04-on-cot-hai`), không có nội dung câu hay đáp án, nên gợi ý chữa chỉ dựa trên `ref` + `kc_code`. Muốn gợi ý sát hơn thì cần ngân hàng câu hỏi.
+  - `codebase/tools.py` chưa có 3 hàm trên. `codebase/agent.py` còn là workflow ví dụ (`SYSTEM = ""`), chưa có chặn đầu vào, tách Day/lớp hay bước kiểm trích dẫn.
+  - Đã nối model thật trong `codebase/ai.py` (gemini / openai / openrouter / anthropic / ollama, chọn theo `.env`).
+  - Nút `[Duyệt / Sửa / Bỏ qua]` chỉ là dòng chữ cuối output CLI, chưa có giao diện bấm.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 
