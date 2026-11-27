@@ -17,7 +17,10 @@ Chế độ giả (mặc định khi .env chưa có MODEL_PROVIDER, hoặc MODEL
 Nối model thật: điền .env (chép từ .env.example), rồi viết nhánh gọi API ở dưới theo docs/connect-model.md
 (có ví dụ OpenAI, Claude, model chạy trên máy, và cách nối nhà cung cấp khác). Không dán API key vào file này.
 """
+import json
 import os
+import urllib.error
+import urllib.request
 
 from tracing import model_call
 
@@ -42,6 +45,84 @@ MODEL_PROVIDER = (os.environ.get("MODEL_PROVIDER") or "fake").strip().lower()
 MODEL_NAME = (os.environ.get("MODEL_NAME") or "").strip()
 API_KEY = (os.environ.get("API_KEY") or "").strip()
 
+SHOW_RAW = False   # đổi thành True để in nguyên phản hồi của API khi cần tìm tên trường
+MAX_TOKENS = 4096  # trần token ra (gồm cả token suy nghĩ của model "thinking"); câu trả lời bị cụt thì tăng
+
+URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
+URL_OPENAI = "https://api.openai.com/v1/chat/completions"
+URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
+URL_CLAUDE = "https://api.anthropic.com/v1/messages"
+URL_OLLAMA = "http://localhost:11434/api/chat"
+
+
+def post_json(url, headers, body, timeout=120):
+    """Gửi POST JSON, trả về JSON phản hồi. Chỉ dùng thư viện chuẩn (urllib)."""
+    req = urllib.request.Request(
+        url, data=json.dumps(body).encode("utf-8"), method="POST",
+        headers=dict({"Content-Type": "application/json"}, **headers))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
+    if SHOW_RAW:
+        print(json.dumps(data, ensure_ascii=False, indent=2)[:3000])
+    return data
+
+
+def call_gemini(system, user):
+    """Google Gemini API (generateContent). Token ra = token trả lời + token suy nghĩ (thoughtsTokenCount)."""
+    body = {"contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": {"maxOutputTokens": MAX_TOKENS}}
+    if system:
+        body["systemInstruction"] = {"parts": [{"text": system}]}
+    data = post_json(URL_GEMINI % MODEL_NAME, {"x-goog-api-key": API_KEY}, body)
+    cands = data.get("candidates") or []
+    if not cands:
+        raise RuntimeError("Gemini không trả câu trả lời: %s" % json.dumps(data.get("promptFeedback", data))[:300])
+    parts = (cands[0].get("content") or {}).get("parts") or []
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    u = data.get("usageMetadata") or {}
+    return {"text": text, "tokens_in": u.get("promptTokenCount", 0),
+            "tokens_out": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}
+
+
+def call_openai_compatible(url, system, user, limit_param="max_tokens"):
+    """API theo định dạng OpenAI (OpenAI, OpenRouter, DeepSeek…). completion_tokens đã gồm token suy luận.
+    OpenAI bắt dùng `max_completion_tokens` (model suy luận từ chối `max_tokens`); OpenRouter dùng `max_tokens`."""
+    messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+    data = post_json(url, {"Authorization": "Bearer " + API_KEY},
+                     {"model": MODEL_NAME, "messages": messages, limit_param: MAX_TOKENS})
+    u = data["usage"]
+    return {"text": data["choices"][0]["message"]["content"] or "",
+            "tokens_in": u["prompt_tokens"], "tokens_out": u["completion_tokens"]}
+
+
+def call_claude(system, user):
+    data = post_json(URL_CLAUDE,
+                     {"x-api-key": API_KEY, "anthropic-version": "2023-06-01"},
+                     {"model": MODEL_NAME, "max_tokens": MAX_TOKENS, "system": system or "",
+                      "messages": [{"role": "user", "content": user}]})
+    text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    u = data["usage"]
+    return {"text": text, "tokens_in": u["input_tokens"], "tokens_out": u["output_tokens"]}
+
+
+def call_ollama(system, user):
+    messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+    data = post_json(URL_OLLAMA, {}, {"model": MODEL_NAME, "messages": messages, "stream": False}, timeout=300)
+    return {"text": data["message"]["content"],
+            "tokens_in": data.get("prompt_eval_count", 0), "tokens_out": data.get("eval_count", 0)}
+
+
+PROVIDERS = {
+    "gemini": call_gemini,
+    "openai": lambda s, u: call_openai_compatible(URL_OPENAI, s, u, "max_completion_tokens"),
+    "openrouter": lambda s, u: call_openai_compatible(URL_OPENROUTER, s, u),
+    "anthropic": call_claude,
+    "ollama": call_ollama,
+}
+
 
 @model_call
 def call_model(system: str, user: str) -> dict:
@@ -49,8 +130,14 @@ def call_model(system: str, user: str) -> dict:
         last = (user.strip().splitlines() or [""])[-1]
         return {"text": "[câu trả lời giả — chưa nối model] " + last[:60], "model": "fake", "tokens_in": 0, "tokens_out": 0}
 
-    # NHÓM VIẾT: gọi model thật ở đây (theo MODEL_PROVIDER, MODEL_NAME, API_KEY) rồi trả đúng 4 khoá.
-    # Ví dụ chép được cho từng nhà cung cấp: docs/connect-model.md mục 2.
-    raise NotImplementedError(
-        "chưa viết phần gọi model thật cho MODEL_PROVIDER=%s trong codebase/ai.py — xem docs/connect-model.md"
-        % MODEL_PROVIDER)
+    fn = PROVIDERS.get(MODEL_PROVIDER)
+    if fn is None:
+        raise NotImplementedError("MODEL_PROVIDER=%s chưa hỗ trợ — chọn một trong: fake, %s"
+                                  % (MODEL_PROVIDER, ", ".join(PROVIDERS)))
+    if not MODEL_NAME:
+        raise RuntimeError("Chưa điền MODEL_NAME trong .env (vd gemini-3.5-flash)")
+    if not API_KEY and MODEL_PROVIDER != "ollama":
+        raise RuntimeError("Chưa điền API_KEY trong .env")
+    r = fn(system, user)
+    return {"text": r["text"], "model": MODEL_NAME,
+            "tokens_in": int(r["tokens_in"]), "tokens_out": int(r["tokens_out"])}
