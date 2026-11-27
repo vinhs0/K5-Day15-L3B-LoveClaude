@@ -1,33 +1,62 @@
-# AI SPEC — [Tên lát cắt] · Nhóm [tên nhóm] · Phòng [XXX] · Zone [X]
+# AI SPEC — Lộ trình học bù pre-class có mốc giây *(tên tạm)* · Nhóm LoveClaude · Phòng C401 · Zone [X]
 
 > Mốc nộp: §7 chốt chuẩn "đạt" tại **CP2 19:30 Thứ Sáu 27/11** · §0–§7 nộp **CP3 10:00 Thứ Bảy 28/11** · đủ §0–§10 **CP4 14:30 Thứ Bảy 28/11** · §10 changelog ghi tiếp đến **23:59 Thứ Bảy 28/11**.
 > Đầu mỗi mục ghi bước guide (`02-guide.md` trong repo đề) chỉ cách điền. Mỗi mục ngắn, có số và nguồn; chi tiết để ở file được trỏ tới. Xoá dòng hướng dẫn trong ngoặc vuông khi điền xong.
 
-Track: [x] A · [ ] B · [ ] C · [ ] D · [ ] E — bài toán: [đề gợi ý trong file track, hoặc bài toán nhóm tự mở rộng] __
-Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
+Track: [x] A · [ ] B · [ ] C · [ ] D · [ ] E — bài toán: hướng A1 (tutor pre-class), nhánh "học bù cho người chưa xem kịp". Học viên mở pre-class nhưng không xem hết trước buổi học
+Data BTC cấp đã dùng (nếu có — không commit nguyên file): `data/preclass/`. Repo chỉ giữ số tổng hợp + script đếm (`evidence/scripts/`)
 
 ## §0. Hiện tại việc này diễn ra thế nào *(guide 1.1)*
-- Luồng hiện tại của việc này, trong khoá hoặc trên app thật (3–5 bước; ảnh chụp từ tài khoản của mình, đã che thông tin):
-- Công cụ / AI đang được dùng cho việc này (nếu có) + nguồn. Không kiểm được thì ghi "chưa kiểm":
+- Luồng hiện tại (theo mô tả trong file track A + data `data/preclass/`; **chưa có ảnh chụp**, thành viên chụp từ tài khoản của mình rồi che thông tin):
+  1. Trước mỗi buổi, học viên mở bài của DayNN trên trang pre-class. Mỗi Day có ~5–6 video chia theo module.
+  2. Học viên xem video. Giữa video có câu hỏi bật lên. Có thể hỏi trợ giảng AI ngay dưới video, và bạn học AI tự xen vào.
+  3. Học viên đánh dấu xong module (thực tế khớp với xem tới cuối video, 151/151 ngày đối chiếu). Cuối ngày có bài ôn (`pre_post_post`).
+  4. Học viên lên lớp (LEC / LAB). Lớp L3 hơn 700 học viên, chia L3A / L3B.
+- Công cụ / AI đang dùng: trợ giảng AI dưới video, bạn học AI (`chat.csv`, `agent_replied`), bộ điều phối lớp học AI (`class_events.csv`). Trang hiện **không có** chức năng "học bù nhanh" hay tóm tắt theo thời gian còn lại: *chưa kiểm* trên giao diện thật, thành viên mở trang để xác nhận.
 
 ## §1. Người dùng & bằng chứng *(guide 1.1, 1.2)*
-- Người dùng chính (một vai cụ thể):
-- Việc họ cố làm xong (`động từ + đối tượng + bối cảnh`, không có chữ AI):
-- Hôm nay họ giải bằng gì, hỏng ở đâu, vì sao chưa bỏ:
-- Pain (KHÔNG chữ AI): ai — đang làm gì — vướng đâu — hậu quả gì:
-- Bằng chứng — số chính + kết luận (chi tiết: `evidence/summary.md`): __
+- Người dùng chính (một vai cụ thể): **học viên L3 khoá 5 đã mở pre-class của một Day nhưng chưa xem xong, khi buổi học trên lớp của Day đó đã tới gần.** *(Giả thuyết ban đầu là "học viên đi làm, học tối". Data bác vế "học tối": chỉ 20,2% lượt mở video sau 21:00, đỉnh là 09h. Vì vậy vai được đổi theo hành vi, không theo giờ.)*
+- Việc họ cố làm xong: **nắm được các ý chính của bài pre-class DayNN trước khi vào buổi học trên lớp của Day đó.** Tự kiểm: bỏ AI đi, việc này vẫn tồn tại.
+- Hôm nay họ giải bằng gì, hỏng ở đâu, vì sao chưa bỏ (từ data; **vì sao chưa bỏ: chưa biết, chờ phỏng vấn**):
+  - mở video rồi bỏ: 1.676/3.894 (43,0%) cặp học viên–video đã mở xem <10%;
+  - học bù sau ngày đông nhất: 3.988/7.254 (55,0%) lượt mở video;
+  - dồn nhiều Day vào một ngày: 293/1.397 (21,0%) ngày lịch;
+  - ít dùng trợ giảng: chỉ 143/436 (32,8%) từng hỏi.
+  - Không có cách nào trong số này cho học viên biết **đoạn nào phải xem trước** khi thời gian không đủ để xem hết.
+- Pain (KHÔNG chữ AI): **học viên L3 mở bài pre-class của một Day nhưng không xem hết trước buổi học (thường là không xong module nào), rồi rơi dần qua các Day, nên có nguy cơ vào lớp thiếu phần nền mà buổi học dựa vào.** Vế "vào lớp thiếu nền" chưa kiểm được từ data, phải kiểm bằng phỏng vấn.
+- Bằng chứng — số chính + kết luận (chi tiết: `evidence/summary.md`):
+  - 1.349/1.566 (86,1%) ngày học có hoạt động mà chưa xong hết module. 1.085/1.566 (69,3%) không xong module nào.
+  - 429/436 (98,4%) học viên gặp ít nhất một lần.
+  - 417 học viên có mặt Day01 → còn 84 (20,1%) ở Day ≥10.
+  - H3 đúng nửa đầu, sai nửa sau. H1 phải đổi. H2 sai. Phỏng vấn ≥3 người: **chưa làm**.
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
+Nguồn mọi số: `evidence/mining/h1-tutor.md`, `h2-quiz.md`, `h3-completion.md` §6 (mẫu số 436 học viên có hoạt động, cửa sổ 05–25/11 = 21 ngày). "/tháng" = số trong 21 ngày × 30/21 *(tự ước tính phần quy đổi)*.
+
 | Hướng | Bao nhiêu người gặp | Bao nhiêu lần / tháng | Mỗi lần tốn gì | Impact / tháng | Làm kịp không | Chọn? |
 |---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
+| **H3' · Mở pre-class nhưng không xem hết trước buổi học** → lộ trình học bù có mốc giây | **429/436 (98,4%)** | **4,49 ngày chưa xong / người** | **~6,2 phút** video đã mở mà chưa xem (8.422 phút ÷ 1.349 ngày, cận dưới). Hậu quả trên lớp chưa đo *(chờ phỏng vấn)* | **≈ 11.950 phút ≈ 199 giờ** nội dung bỏ lỡ | Được: một quyết định AI (chọn đoạn), cần tự dựng lời giảng có mốc giây cho 1–2 Day | **✓ Chọn** |
+| H2' · Sai câu ôn cuối ngày rồi dừng, không sửa | 69/436 (15,8%) | 8,3 lần sai / người | 1 ý kiến thức sai không được sửa (398/399 không có lần đúng sau). Thời gian tua lại tìm đoạn đúng: ~5 phút *(tự ước tính)* | ≈ 573 ý sai không sửa ≈ 48 giờ *(phút: tự ước tính)* | Được, dễ nhất | ✗ Loại (để dành) |
+| H1' · Hỏi trợ giảng AI thành chuỗi, câu trả lời thiếu căn cứ | 94/436 (21,6%) có chuỗi hỏi lại | 7,8 chuỗi / người | ~8 giây đo được (chờ 2,8 s + xem lại 5,4 s). Thiếu ngữ cảnh chỉ 9,1% câu trả lời | ≈ 98 phút | Được | ✗ Loại |
+| H4 · Bạn học AI xen vào không ai đáp | 273/436 (62,6%) thấy lượt xen vào | ~42 lượt hiện / người *(8.083 ÷ 273 × 30/21)* | Chưa rõ: 98,9% lượt không ai đáp, rời tab sau lượt hiện 16,5% vs 10,7% (tín hiệu yếu) | Không quy được ra phút | Được, nhưng là pain của khoá hơn là của học viên | ✗ Loại |
 
-- **Impact / tháng** của hướng chọn = __ người × __ lần × __ phút = __ — nguồn từng thừa số: __ (không có nguồn thì ghi rõ *(tự ước tính)*)
-- Hướng ĐÃ LOẠI + vì sao (giữ lại, đừng xoá):
-- Số lần / tháng của từng kiểu người dùng (dùng cho persona ở §8):
+- **Impact / tháng** của hướng chọn = **429 người × 4,49 lần/tháng × 6,2 phút/lần ≈ 11.950 phút ≈ 199 giờ nội dung pre-class đã mở mà chưa xem, mỗi tháng, trên 436 học viên có hoạt động.** Nguồn từng thừa số:
+  - 429: `h3-completion.md` §6;
+  - 4,49 = 1.349 ngày ÷ 429 người × 30/21 (*quy tháng: tự ước tính*);
+  - 6,2 phút = 8.422 phút ÷ 1.349 ngày (cận dưới: chỉ tính video đã mở; gộp mọi video đã mở chia cho số ngày chưa xong).
+  - Phóng lên cả lớp L3 (hơn 700 học viên, file track A) là *(tự ước tính)*, để dành cho §8.
+  - **Sẽ đổi trước CP3:** thay "phút bỏ lỡ" bằng chi phí người dùng thật sự trả (phút học bù, mức hụt trên lớp), lấy từ phỏng vấn.
+- **Vì sao chọn H3':**
+  - phạm vi rộng gấp ~5 lần hướng sau nó (98,4% so với 21,6% và 15,8% học viên);
+  - bằng chứng vững dù đổi cách đếm (bản chặt vẫn 70,1%), và "xong module" khớp với "xem hết video" (151/151);
+  - là pain của chính học viên, không phải của hệ thống.
+- **Hướng ĐÃ LOẠI + vì sao (giữ lại):**
+  - **H2'**: bằng chứng mạnh (398/399) nhưng chỉ 77/436 học viên làm bài ôn, nên phạm vi nhỏ. Có thể ghép làm bước cuối của H3' (câu kiểm tra sau lộ trình học bù), *không* làm thành lát cắt riêng.
+  - **H1'**: cơ chế "trả lời kém nên phải hỏi lại" không có số đỡ: hỏi tiếp sau câu thiếu ngữ cảnh 82,3%, sau câu bình thường 85,8%. Thời gian tốn tính bằng giây.
+  - **H4**: không ai đáp, nhưng chưa biết học viên có thấy phiền không. Đây là chuyện chất lượng sản phẩm của khoá hơn là việc học viên cố làm.
+  - **Giả thuyết gốc "học dồn tối hôm trước"**: bị data bác (5,6% lượt mở video vào tối ≥21h hôm trước ngày đông nhất).
+- **Số lần / tháng của từng kiểu người dùng** (cho persona ở §8): số ngày chưa xong mỗi học viên trong 3 tuần có trung bình 3,12, trung vị 2 (n = 432). Phân ba nhóm ít / vừa / nhiều sẽ tính ở guide 4.2 từ `evidence/scripts/h3_completion.py`. Thiểu số học khuya: 37/431 (8,6%) có >50% lượt mở video sau 21:00.
 
 ## §3. Giải pháp tương tự *(guide 2.1)*
 - [sản phẩm / tính năng gần giống]: một điều đáng học · một điều đáng né · mình khác gì
