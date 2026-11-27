@@ -9,7 +9,7 @@
 |---|---|---|
 | Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☑ (3 script, mẫu số 436 học viên có hoạt động, 7 ví dụ) | `evidence/data-mining.md` · `evidence/mining/` · `evidence/scripts/` |
 | Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ chưa làm, kịch bản đã có | `evidence/interviews/GUIDE.md` → `P1.md`… |
-| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ không bắt buộc, làm nếu kịp | `evidence/survey/` |
+| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☑ 21 người (Lab Coach / Key Coach), 27/11. | `evidence/survey/results.csv` · `evidence/survey/questions.md` |
 
 ## 2. Số chính
 
@@ -20,13 +20,29 @@
   - Rơi dần: 417 học viên có mặt Day01 → còn 84/417 (20,1%) ở Day ≥10.
   - **Không** phải học dồn đêm: chỉ 1.463/7.254 (20,2%) lượt mở video sau 21:00 VN. Đỉnh giờ học là 09h.
 - Phỏng vấn: __/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 __, P2 __, P3 __ · mỗi lần mất __–__ phút
-- Khảo sát: chưa làm
+- Khảo sát Lab Coach / Key Coach (bài đã đổi sang người đứng lớp, xem `spec.md` §1): n = 21 (20 Lab Coach, 1 Key Coach / Day Lead / TA), gửi 18:31–19:04 ngày 27/11, file `evidence/survey/results.csv`.
+  - 15/21 (71,4%) không nắm rõ trước buổi học viên đã học pre-class đến đâu hoặc đang hiểu sai phần nào. 14/21 (66,7%) học viên kẹt cùng một lỗi cơ bản ở Lab, phải giải thích lặp lại.
+  - Cách nắm trước buổi: 13/21 tự lọc file / mở lại slide để đoán · 13/21 không có chỗ xem thống kê câu sai hoặc chỉ thấy điểm chung · 9/21 đầu buổi mới hỏi hoặc vào Lab thấy kẹt mới biết.
+  - Thời gian mất thêm ở lần gần nhất: 10–20 phút 12/21 · trên 20 phút (lẹm giờ chính / Lab) 8/21 · 5–10 phút 1/21.
+  - Câu mô tả cụ thể (câu 5) trống 21/21, nên chưa có câu nguyên văn cho mục 3.
+  - Cần xác nhận: 11 câu trả lời sau đến trong 19:02–19:04. Mỗi dòng phải là một người thật, ngoài nhóm, tự điền.
+
+**Phỏng vấn** (P1–P3 chỉ điền sau khi phỏng vấn thật, không lấy từ khảo sát): không có, điền form
 
 | | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
 |---|---|---|---|---|---|
-| P1 | | | | | |
-| P2 | | | | | |
-| P3 | | | | | |
+| P1 | *(chưa phỏng vấn)* | | | | |
+| P2 | *(chưa phỏng vấn)* | | | | |
+| P3 | *(chưa phỏng vấn)* | | | | |
+
+**Khảo sát** (`evidence/survey/results.csv`, ba dòng tiêu biểu + tổng; "pain" = chọn "không nắm rõ trước buổi học viên đang hiểu sai phần nào" ở câu 2):
+
+| | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
+|---|---|---|---|---|---|
+| R01 | Lab Coach | Có. Thêm: lớp chênh lệch trình độ, học viên kẹt cùng một lỗi ở Lab | *(form không hỏi)* | 10–20 phút | Không có chỗ xem thống kê câu sai, chỉ thấy điểm / tiến độ chung |
+| R03 | Key Coach / Day Lead / TA | Có. Thêm: khó theo dõi tiến độ, góp ý kịp cho lớp đông | *(form không hỏi)* | 5–10 phút | Không có chỗ xem thống kê câu sai |
+| R05 | Lab Coach | Có. Thêm: lớp chênh lệch trình độ, học viên kẹt cùng một lỗi ở Lab | *(form không hỏi)* | Trên 20 phút, lẹm sang phần chính / bài Lab | Không có chỗ xem thống kê, chỉ thấy điểm chung; đầu buổi mới hỏi hoặc vào Lab thấy kẹt mới biết |
+| Tổng (n = 21) | 20 Lab Coach · 1 Key Coach / TA | 15/21 (71,4%) | *(form không hỏi)* | ≥ 10 phút: 20/21 (10–20′: 12 · > 20′: 8) · 5–10′: 1 | Tự lọc file / mở lại slide để đoán 13/21 · dựa kinh nghiệm hoặc được TA / Key Coach báo trước 12/21 · đầu buổi mới hỏi hoặc vào Lab thấy kẹt mới biết 9/21 |
 
 ## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
 
@@ -37,8 +53,6 @@ Hiện là **ví dụ từ data** (mã đã ẩn danh). Sau phỏng vấn, thêm
 3. L0009: Day11 xong 2/6 module dù hoạt động trải dài 4 ngày. Nguồn: như trên.
 4. L0213 · A00611: sai câu ôn `d01-on-chatbot-la-ung-dung`, không thử lại lần 2. Nguồn: `mining/h2-quiz.md` §4.
 5. L0424: 4 câu hỏi trợ giảng trong 3 phút, cùng tại giây 112 của `d01-r1-v02`. Nguồn: `mining/h1-tutor.md` §4.
-6. "…" — P1 *(sau phỏng vấn)*
-7. "…" — P2 *(sau phỏng vấn)*
 
 ## 4. Các nguồn có khớp nhau không
 
@@ -60,7 +74,7 @@ Data nói: học viên **mở pre-class nhưng không xem hết**, và học ban
 
 | Vai | Người hỏi | Giờ hẹn | Đã xong? |
 |---|---|---|---|
-| Học viên L3 ngoài nhóm (P1) | Vinh | | ☐ |
-| Học viên L3 ngoài nhóm (P2) | Dung | | ☐ |
-| Học viên L3 ngoài nhóm (P3) | Hùng | | ☐ |
-| Học viên L3 ngoài nhóm (P4) | Đức | | ☐ |
+| Lab coach/giảng viên chương trình (R01) | Vinh | 7:05 | x |
+| Lab coach/giảng viên chương trình (R01) | Dung | 7:05 | x |
+| Lab coach/giảng viên chương trình (R03) | Hùng | 7:05 | x |
+| Lab coach/giảng viên chương trình (R05) | Đức | 7:05 | x |
