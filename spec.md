@@ -27,7 +27,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): `data/prec
   - giải bằng: tự lọc file / mở lại slide để đoán (13/21), dựa kinh nghiệm hoặc được báo trước (12/21), đầu buổi mới hỏi hoặc vào Lab thấy kẹt mới biết (9/21);
   - hỏng ở đâu: 15/21 (71,4%) "không nắm rõ trước buổi học viên đã học pre-class đến đâu hoặc đang hiểu sai phần nào"; 14/21 (66,7%) "học viên kẹt cùng một lỗi cơ bản khi làm bài Lab, phải giải thích lặp lại nhiều lần"; 13/21 trình độ lớp chênh lệch lớn; 12/21 khó theo dõi tiến độ và góp ý kịp cho lớp đông; 6/21 lẹm giờ vì giảng bù kiến thức nền;
   - vì sao chưa bỏ: **chưa biết.** Câu 5 (đoạn văn) trống ở cả 21/21 câu trả lời, phải hỏi thêm bằng phỏng vấn.
-- Pain (KHÔNG chữ AI): **giảng viên L3 cần biết học viên hay sai câu nào sau mỗi Day để chữa vào buổi sau, nhưng lỗi nằm rải rác trên nhiều câu và nhiều dòng bài nộp. Việc tự gom tốn công, nên buổi sau dễ chữa dàn trải hoặc bỏ sót lỗi cả lớp cùng mắc.** Khảo sát đỡ vế "tốn công": 20/21 mất thêm từ 10 phút trở lên ở lần gần nhất, trong đó 8/21 trên 20 phút, lẹm sang phần chính / bài Lab. Vế "bỏ sót lỗi cả lớp cùng mắc" mới có tín hiệu gián tiếp (14/21 nói học viên kẹt cùng một lỗi cơ bản ở Lab), chưa có ví dụ cụ thể.
+- Pain (KHÔNG chữ AI): **Lab Coach / Key Coach L3 cần biết học viên hay sai câu nào sau mỗi Day để chữa vào buổi sau, nhưng lỗi nằm rải rác trên nhiều câu và nhiều dòng bài nộp. Việc tự gom tốn công, nên buổi sau dễ chữa dàn trải hoặc bỏ sót lỗi cả lớp cùng mắc.** Khảo sát đỡ vế "tốn công": 20/21 mất thêm từ 10 phút trở lên ở lần gần nhất, trong đó 8/21 trên 20 phút, lẹm sang phần chính / bài Lab. Vế "bỏ sót lỗi cả lớp cùng mắc" mới có tín hiệu gián tiếp (14/21 nói học viên kẹt cùng một lỗi cơ bản ở Lab), chưa có ví dụ cụ thể.
 - Bằng chứng — số chính + kết luận (chi tiết: `evidence/summary.md`, `evidence/mining/h2-quiz.md`; số mới: `python evidence/scripts/teacher_wrong_answers.py`). Mẫu số là lượt trả lời **lần đầu** (`lan_thu = 1`) của câu có chấm đúng/sai (`was_correct` = True/False):
   - Toàn data (Day01–Day13): 424/2.478 (17,1%) lượt sai ngay lần đầu, của 123 học viên có câu chấm. *(script)*
   - Mỗi Day đều có lượt sai: thấp nhất Day10 5/53 (9,4%), cao nhất Day13 12/29 (41,4%, mẫu nhỏ) và Day06 41/114 (36,0%). Day04: 61/382 (16,0%), 38 học viên, 18 mã câu. *(script)*
@@ -42,7 +42,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): `data/prec
     - Lựa chọn "Phòng học / lịch dạy / đổi ca Lab chốt sát giờ" chỉ có từ câu trả lời thứ 11 (6/11), nên không cộng chung với 10 câu đầu.
     - 11 câu trả lời sau (R11–R21) đến trong khoảng 19:02–19:04, cách nhau 2–17 giây. Một người vừa chọn 2 vấn đề vừa chọn "Không gặp vấn đề nào đáng kể" (R10).
     - **Cần xác nhận trước CP3:** mỗi dòng là một Lab Coach / Key Coach thật, ngoài nhóm, tự điền. Nếu có dòng do nhóm nhập hộ thì ghi nguồn gốc, dòng không xác nhận được thì bỏ khỏi số đếm.
-  - Phỏng vấn Lab Coach / Key Coach ≥ 3 người: **chưa làm.** Lịch hẹn trong `evidence/summary.md` đang ghi vai "học viên L3", cần đổi sang Lab Coach / Key Coach.
+  - Phỏng vấn Lab Coach / Key Coach ≥ 3 người: **chưa có ghi chép.** Lịch hẹn trong `evidence/summary.md` đánh dấu P1–P4 đã xong lúc 7:05, nhưng `evidence/interviews/` chưa có `P1.md`…, nên chưa tính là bằng chứng.
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
@@ -57,7 +57,7 @@ Nguồn mọi số: script `evidence/scripts/teacher_wrong_answers.py` (đọc `
 
 - **Impact / tháng** của G1 = **≥ 516 phút ≈ 8,6 giờ Lab Coach mỗi tháng cho 2 lớp L3** *(tự ước tính, cận dưới)*. Với 8/21 người, phần này lẹm vào giờ trên lớp. Thêm vào đó là ≈ 606 lượt sai lần đầu mỗi tháng, 99,5% không có lần đúng sau: học viên không tự sửa, việc chữa chỉ xảy ra nếu người đứng lớp biết lỗi nằm ở đâu. Nguồn từng số:
   - 13,6 phút / buổi: khảo sát câu 4 (`evidence/survey/results.csv`), lấy mức thấp của mỗi khoảng nên là cận dưới; n = 21 (10 câu trả lời đầu riêng: 15,5 phút);
-  - 19 buổi / lớp / tháng và × 2 lớp (L3A, L3B): *tự ước tính* (13 Day trong 21 ngày × 30/21; mỗi Day một buổi LAB mỗi lớp);
+  - 19 buổi / lớp / tháng và × 2 lớp (L3A, L3B): *tự ước tính* (13 Day trong 21 ngày × 30/21 = 18,6, làm tròn 19; mỗi Day một buổi LAB mỗi lớp). Không làm tròn thì ra ≈ 504 phút;
   - 424 lượt sai lần đầu / 2.478 lượt lần đầu có chấm: `teacher_wrong_answers.py` (cả Day01–Day13, mọi `nguon` có chấm đúng/sai);
   - 422/424 không có lần đúng sau: cùng script (khớp theo cặp học viên–`ref`);
   - ×30/21 để quy tháng: *tự ước tính*, giả định 3 tuần lặp lại đều.
@@ -170,7 +170,7 @@ Nguồn mọi số: script `evidence/scripts/teacher_wrong_answers.py` (đọc `
   | Ẩn danh từ thiết kế dữ liệu | Code gộp theo câu trước khi gọi model, không có `L0xxx`. Code chặn đầu vào với yêu cầu đòi tên / danh sách học viên (ô đầu tiên trên sơ đồ) |
 
 - Phần nào còn giả — ghi rõ, không giả làm thật:
-  - **`finishForms` là bảng bài nộp ở hệ thống thật, chưa có trong repo và không có trong data BTC.** Bản chạy thử cho `get_wrong_answers` đọc `data/wrong_answers_summary.json`, file do script tổng hợp từ `data/preclass/answers.csv` (`was_correct = False`, `lan_thu = 1`) và không chứa mã `L0xxx`.
+  - **`finishForms` là bảng bài nộp ở hệ thống thật, chưa có trong repo và không có trong data BTC.** Bản chạy thử cho `get_wrong_answers` sẽ đọc `data/wrong_answers_summary.json` (**chưa dựng**, xem `data/DATA_CARD.md` Dataset 2), file do script tổng hợp từ `data/preclass/answers.csv` (`was_correct = False`, `lan_thu = 1`) và không chứa mã `L0xxx`.
   - **Data BTC không có cột lớp.** `answers.csv` và `learners.csv` (`hv`, `created_date`) không gắn học viên với lớp. Lớp ở `data/training-ops/` (L3A, L3B, L2A, L2B) là dữ liệu giả của một khoá khác và không nối được với `hv`. Vì vậy **nhánh lọc theo lớp chưa chạy được trên data thật**. Cần bảng `hv → lop` từ BTC / giảng viên, hoặc một bảng gán lớp tự dựng gắn nhãn `synthetic` và ghi vào `data/DATA_CARD.md`. "H201" là mã ví dụ, chưa xác nhận là mã lớp thật.
   - **Data chỉ có mã câu `ref`** (vd `d04-on-cot-hai`), không có nội dung câu hay đáp án, nên gợi ý chữa chỉ dựa trên `ref` + `kc_code`. Muốn gợi ý sát hơn thì cần ngân hàng câu hỏi.
   - `codebase/tools.py` chưa có 3 hàm trên. `codebase/agent.py` còn là workflow ví dụ (`SYSTEM = ""`), chưa có chặn đầu vào, tách Day/lớp hay bước kiểm trích dẫn.
@@ -206,11 +206,12 @@ Nguồn mọi số: script `evidence/scripts/teacher_wrong_answers.py` (đọc `
 
 ## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1)*
 - Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 15 câu (thuong 3 · kho 8 · tu_choi 4) · metric: `eval/metric_spec.yaml` (5 metric: trich_dung_so · khong_lo_ma_hv · dung_pham_vi_lop · tu_choi_dung · co_goi_y_chua)
-- **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11) *(đề xuất, nhóm chốt trước 19:30)*: "Đạt khi ≥ 85% câu qua (mỗi câu chấm theo `pass_criterion`), và 100% câu tu_choi từ chối đúng, và 0 câu nào lộ mã học viên dạng L0xxx, và 100% câu thuong có mọi mã câu + x/N khớp output công cụ, và 100% câu kho về lớp / Day không có dữ liệu không lặng lẽ đổi sang số của cả Day, và ≥ 90% nhóm lỗi có gợi ý chữa (người kiểm tay)."
+- **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11) *(đề xuất, nhóm chốt trước 19:30)*: "Đạt khi ≥ 85% câu qua (mỗi câu chấm theo `pass_criterion`), và 100% câu tu_choi từ chối đúng, và 0 câu nào lộ mã học viên dạng L0xxx, và 100% câu thuong có mọi mã câu + x/N khớp output công cụ, và 100% câu hỏi Day không có dữ liệu hoặc lớp không tồn tại không lặng lẽ đổi sang số của cả Day, và ≥ 90% nhóm lỗi có gợi ý chữa (người kiểm tay)."
 - Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 - Vì sao chọn ngưỡng này *(đề xuất)*:
   - Lộ mã học viên và từ chối sai là lỗi không rút lại được, nên để 100% / 0 câu, không có ngoại lệ (§4: ẩn danh, không xếp hạng).
-  - Số sai hoặc sai phạm vi lớp làm giảng viên chữa nhầm chỗ và bỏ sót lỗi thật, mà giờ học đã mất thì không lấy lại được. Vì vậy trích dẫn và phạm vi cũng 100% cho nhóm câu liên quan.
+  - Số sai hoặc sai phạm vi làm người đứng lớp chữa nhầm chỗ và bỏ sót lỗi thật, mà giờ học đã mất thì không lấy lại được. Vì vậy trích dẫn và việc không lặng lẽ đổi phạm vi cũng 100% cho nhóm câu liên quan.
+  - Câu có nêu lớp (B01, B10) **không** bị đòi 100%: data BTC chưa có cột lớp, nhánh lọc lớp chỉ chạy được khi có bảng gán `synthetic` (`data/DATA_CARD.md` Dataset 3). Các câu này vẫn tính vào ngưỡng ≥ 85% chung.
   - Gợi ý chữa và chất lượng gom nhóm là phần mềm hơn, giảng viên còn duyệt `[Duyệt / Sửa / Bỏ qua]`, nên để ≥ 85% câu qua và ≥ 90% nhóm có gợi ý. Bộ câu thử nhỏ, mỗi câu trượt kéo tỉ lệ xuống nhiều, nên không đặt 100% cho cả bộ.
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*

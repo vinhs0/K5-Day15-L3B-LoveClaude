@@ -4,20 +4,52 @@
 > Một trang. Mỗi dataset một mục. Dữ liệu chạy thử (bài mẫu, thông báo mẫu, đoạn transcript…) để trong thư mục `data/` này.
 > Không commit nguyên tài liệu khoá, dữ liệu cá nhân thật hay nguyên file data BTC cấp — chỉ đoạn trích ngắn, bản viết lại, hoặc số đã tổng hợp.
 
-## Dataset 1 · [tên]
+## Dataset 1 · Bài trả lời pre-class (`answers.csv`, data BTC)
 
 | | |
 |---|---|
-| Dùng để làm gì | nguồn cho công cụ `…` · bộ câu thử · đào bằng chứng |
-| Từ đâu | data BTC cấp (`…` trong repo đề) · tài liệu khoá (trích / viết lại) · nhóm tự viết · sinh có seed |
-| Xử lý những bước gì | lọc __ · làm sạch __ · ẩn danh __ · chia __ (script: `…`) |
+| Dùng để làm gì | Đào bằng chứng (`spec.md` §1–§2) · đầu vào để dựng Dataset 2 · số `expected` của các câu thử `data_that` (B02, B04, B07–B10) |
+| Từ đâu | Data BTC cấp `data/preclass/answers.csv` (repo đề). Trong repo này nằm ở `data/data/preclass/`, **không commit** (`.gitignore`) |
+| Xử lý những bước gì | Lọc: câu có chấm đúng / sai (`was_correct` = True / False), chỉ lần trả lời đầu (`lan_thu = 1`). Lấy Day từ `lesson_id` (`program-dayNN:…`). Gộp theo `ref`, ra `sai/N`. Ẩn danh: BTC đã thay tên bằng mã `L0xxx`; số tổng hợp không giữ mã này. Script: `evidence/scripts/teacher_wrong_answers.py` |
+| Số dòng / số đoạn | 3.776 dòng. Sau khi lọc: 2.478 lượt trả lời lần đầu có chấm, 123 học viên, 13 Day (Day01–Day13), 197 cặp (Day, `ref`). 424 lượt sai lần đầu |
+| Phiên bản / ngày lấy | Bản BTC cấp, cửa sổ 05–25/11/2026 (21 ngày) |
+| Nhãn | thật |
+| Giới hạn | **Không có cột lớp**, nên không lọc được theo lớp. **Không có nội dung câu hỏi / đáp án**, chỉ có mã `ref`. Day09–Day13 mọi câu có N < 10, nên các Day này rơi vào `mau_nho`. Chỉ 123/436 học viên có hoạt động có câu chấm, nên mẫu thiên về người có làm bài |
+
+## Dataset 2 · Bản tổng hợp câu sai theo Day (`data/wrong_answers_summary.json`) — **chưa dựng**
+
+| | |
+|---|---|
+| Dùng để làm gì | Nguồn duy nhất cho công cụ `get_wrong_answers(day, lop=None)`, `list_classes(day)`, `list_days()` (`spec.md` §4) |
+| Từ đâu | Sinh bằng script từ Dataset 1 (+ Dataset 3 nếu lọc lớp). Người phụ trách: Hùng *(theo phân công trong nhóm)* |
+| Xử lý những bước gì | Như Dataset 1, rồi ghi ra JSON theo Day (và theo lớp nếu có Dataset 3): `ref` · `kc_code` · `module_code` · `nguon` · `sai` · `N` · `%`, kèm cờ `du_mau` / `mau_nho` (N < 10) / `khong_co_du_lieu`. **Không có cột `hv`, không có mã `L0xxx`** |
+| Số dòng / số đoạn | __ *(điền khi dựng xong)* |
+| Phiên bản / ngày lấy | __ |
+| Nhãn | thật (số tổng hợp từ data BTC). Phần chia theo lớp, nếu có, là `synthetic` (xem Dataset 3) |
+| Giới hạn | Kế thừa mọi giới hạn của Dataset 1 |
+
+## Dataset 3 · Bảng gán học viên → lớp (`hv → lop`) — **chưa dựng, `synthetic`**
+
+| | |
+|---|---|
+| Dùng để làm gì | Chỉ để chạy thử nhánh "có lớp" của §4 (câu thử B01, B05, B10). **Không** dùng làm bằng chứng |
+| Từ đâu | Nhóm tự sinh, vì data BTC không gắn học viên với lớp. Lớp L3A / L3B ở `data/training-ops/` là data giả của khoá khác, không nối được với `hv` |
+| Xử lý những bước gì | Gán ngẫu nhiên mỗi `hv` vào một lớp, seed = 42 *(kế hoạch nhóm)*. Script: __ |
 | Số dòng / số đoạn | __ |
 | Phiên bản / ngày lấy | __ |
-| Nhãn | thật · `synthetic` |
-| Giới hạn | thiếu gì, lệch về phía nào |
+| Nhãn | `synthetic` |
+| Giới hạn | Số theo lớp là **giả**: chỉ kiểm được code lọc đúng, không nói gì về lớp thật. Mã lớp "H201" trong câu thử chưa xác nhận là mã thật |
 
-**Data `synthetic` (nhóm tự sinh):** ghi cách sinh (prompt / script), seed, người kiểm, số dòng đã kiểm tay. Data tự dựng **không phải bằng chứng pain**.
+**Data `synthetic` (nhóm tự sinh):** cách sinh __ · seed 42 · người kiểm __ · số dòng đã kiểm tay __. Data tự dựng **không phải bằng chứng pain**.
 
-## Dataset 2 · [tên]
+## Dataset 4 · Khảo sát Lab Coach / Key Coach (`evidence/survey/results.csv`)
 
-…
+| | |
+|---|---|
+| Dùng để làm gì | Đào bằng chứng pain của người dùng chính (`spec.md` §0–§2, `evidence/summary.md`). **Không** dùng cho công cụ |
+| Từ đâu | Google Form 5 câu của nhóm (`evidence/survey/questions.md`). Bản xuất gốc `data/data/khaosat.xlsx`, không commit |
+| Xử lý những bước gì | Đọc file xuất, giữ giờ gửi và câu trả lời, đặt mã R01–R21. Form không thu tên, email. Đếm từng lựa chọn bằng chuỗi con |
+| Số dòng / số đoạn | 21 câu trả lời (20 Lab Coach, 1 Key Coach / Day Lead / TA) |
+| Phiên bản / ngày lấy | 27/11/2026, gửi 18:31–19:04 |
+| Nhãn | thật *(chờ xác nhận mỗi dòng là một người ngoài nhóm tự điền)* |
+| Giới hạn | Câu 5 (đoạn văn) trống 21/21. Hai lựa chọn của câu 3 bị dính làm một chuỗi trong file xuất. Lựa chọn "phòng học / lịch dạy" chỉ có từ R11. 11 dòng R11–R21 đến trong 19:02–19:04 |
