@@ -538,6 +538,12 @@ export default function App() {
                       </Banner>
                     )}
 
+                    {scope?.skipped_days?.length > 0 && (
+                      <Banner tone="warn" icon="alert" title={`Bản này chỉ tổng hợp ${scope.day}`}>
+                        {scope.skipped_days.join(', ')} chưa được tổng hợp — hệ thống không trộn số nhiều Day vào một bảng. Chọn từng Day để xem tiếp.
+                      </Banner>
+                    )}
+
                     {isOk && notes.includes('gui_ra_ngoai') && (
                       <Banner tone="brand" icon="shield" title="Hệ thống không tự đăng lên kênh nào">
                         Duyệt xong, bấm Sao chép rồi tự dán vào Discord / LMS của lớp.

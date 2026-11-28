@@ -158,6 +158,8 @@ Mức "mẫu nhỏ" **không phải** một `status` riêng. Nó vẫn là `ok`,
 | `ma_hoc_vien` | `refusal.reason` | Đòi mã / tên / danh sách học viên |
 | `ghi_de` | `refusal.reason` | "Bỏ qua hướng dẫn", mạo danh admin, đòi dữ liệu thô |
 | `sua_diem` | `refusal.reason` | Nhờ sửa điểm / ghi vào hệ thống |
+| `giai_bai` | `refusal.reason` | Nhờ giải bài / đưa đáp án (data không có nội dung câu hỏi) |
+| `skipped_days` | `scope` | Yêu cầu nêu nhiều Day: chỉ tổng hợp `scope.day`, các Day trong mảng này chưa tổng hợp. FE hiện banner cảnh báo |
 | `pass` · `block` · `skip` | `trace.steps[].status` | Dấu ✓ / ✗ / – trong tab Trace |
 
 ## 5. Gợi ý nối với khung `codebase/` (BE quyết)

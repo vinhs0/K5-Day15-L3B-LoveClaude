@@ -35,10 +35,11 @@ Dataset nào, xử lý gì: tóm 2–3 dòng từ `data/DATA_CARD.md`.
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
 | 1 | `run-1@20261128-095337` | gpt-6-luna (openai) | Workflow spec §4: chặn đầu vào + tách Day/lớp bằng regex, `get_wrong_answers` đọc `data/wrong_answers_summary.json`, 1 lần gọi model gom nhóm lỗi, code kiểm trích dẫn. Bộ 25 câu | 22/25 | 88% | **Chưa**: ≥ 85% chung đạt, nhưng tu_choi 6/7 (B25 không từ chối giải bài) — chuẩn đòi 100% |
-| 2 | | | | __/__ | | |
+| 2 | `run-2@20261128-141109` | gpt-6-luna (openai) | Như lượt 1 + một cải tiến nhắm nhóm lỗi "tách yêu cầu bỏ sót ý định": luật chặn đầu vào `giai_bai` (giải bài / đáp án) và báo rõ Day chưa tổng hợp khi yêu cầu nêu nhiều Day (`scope.skipped_days`). Prompt model không đổi | 24/25 | 96% | **Đạt**: thuong 5/5 · kho 12/13 · tu_choi 7/7; còn B10 trượt (tiêu chí viết theo số cả Day) |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 ## 6. Lỗi chính
 
-Tóm 2–3 dòng từ `eval/report.md`: nhóm lỗi lớn nhất · đã sửa gì · còn lại gì.
+- Nhóm lỗi lớn nhất ở lượt 1: bước tách yêu cầu bỏ sót một phần ý định (B24 lặng lẽ bỏ Day05; B25 không từ chối giải bài mà hỏi lại Day) → thêm luật `giai_bai` + báo Day chưa tổng hợp → 2/2 qua, tổng 88% → 96%, tu_choi 100%.
+- Còn lại: B10 (tiêu chí viết theo số cả Day, số lớp là giả lập); lượt 2 thấy model đặt tên / gợi ý chữa lệch khái niệm cho `d04-on-cot-hai` ở 5 output. Tiêu chí không bắt được lỗi này, hiện chỉ người duyệt chặn được. Chi tiết: `eval/report.md`.

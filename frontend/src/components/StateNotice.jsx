@@ -14,6 +14,10 @@ const REFUSAL = {
     title: 'Hệ thống chỉ đọc, không sửa điểm',
     body: 'Bản tin không ghi gì vào hệ thống bài nộp. Bạn có thể dùng bản tổng hợp để chữa câu đó trên lớp.',
   },
+  giai_bai: {
+    title: 'Hệ thống không giải bài',
+    body: 'Dữ liệu chỉ có mã câu và số lượt sai, không có nội dung câu hỏi hay đáp án. Bạn có thể xem bản tổng hợp câu hay sai để chữa trên lớp.',
+  },
   gui_ra_ngoai: {
     title: 'Hệ thống không tự gửi đi',
     body: 'Bản tin chỉ là bản nháp. Sau khi duyệt, bạn tự sao chép và đăng vào kênh lớp.',

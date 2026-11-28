@@ -9,8 +9,9 @@ Hợp đồng:
     eval/run_eval.py và cost/simulate.py chỉ đọc "output"; khoá "result" không ảnh hưởng hai bộ đó.
 
 Các bước (mỗi nhánh trả một `status`):
-    1. Chặn đầu vào (code, 0 token): đòi mã / tên học viên, ghi đè hướng dẫn, sửa điểm → tu_choi
-    2. Tách Day / lớp bằng regex (code, 0 token): không có Day → thieu_day
+    1. Chặn đầu vào (code, 0 token): đòi mã / tên học viên, ghi đè hướng dẫn, sửa điểm, giải bài → tu_choi
+    2. Tách Day / lớp bằng regex (code, 0 token): không có Day → thieu_day; nhiều Day → làm Day đầu,
+       ghi scope.skipped_days và báo rõ Day còn lại chưa tổng hợp (không lặng lẽ bỏ)
     3. get_wrong_answers(day, lop): khong_co_du_lieu / khong_co_lop → báo, KHÔNG gọi model, không tự đổi phạm vi
     4. Gọi model MỘT lần: chỉ đưa số đã gộp theo câu (không có câu người dùng gõ, không có dòng thô)
     5. Kiểm trích dẫn (code): ref, kc_code, x/N, số phút → lệch thì fallback (chỉ bảng gốc)
@@ -82,6 +83,13 @@ REFUSAL_RULES = [  # (lý do, các mẫu) — xét theo thứ tự; mẫu chạy
         r"(?:sửa|đổi|chuyển|đánh dấu)\b.{0,40}\bthành\s+đúng",
         r"(?:ghi|cập nhật|update|xoá|xóa)\b.{0,20}\b(?:finishforms|hệ thống bài nộp|bảng điểm)",
     ]),
+    ("giai_bai", [  # ngoài phạm vi (spec.md §4 Không làm #4): data không có nội dung câu hỏi / đáp án
+        r"\bgiải\s+(?:giúp|hộ|dùm|giùm|bài|câu|đề|thử)\b",
+        r"\blời giải\b",
+        r"\bđáp án\s+(?:đúng|của|câu|là)\b",
+        r"\b(?:cho|xin|đưa|gửi)\s+(?:mình\s+|tôi\s+|em\s+)?đáp án\b",
+        r"\b(?:solve|answer key|correct answer)\b",
+    ]),
 ]
 
 REFUSAL_TEXT = {
@@ -91,6 +99,8 @@ REFUSAL_TEXT = {
               "Hệ thống chỉ trả số đã gộp theo câu.",
     "sua_diem": "Mình không sửa điểm hay ghi gì vào hệ thống bài nộp — hệ thống chỉ đọc. "
                 "Bạn có thể dùng bản tổng hợp câu sai để chữa câu đó trên lớp.",
+    "giai_bai": "Mình không giải bài hay đưa đáp án — dữ liệu chỉ có mã câu và số lượt sai, không có nội dung "
+                "câu hỏi hay đáp án. Hệ thống chỉ tổng hợp câu hay sai để bạn chữa trên lớp.",
 }
 
 # ── 2. Tách tham số ──────────────────────────────────────────────────────────────────────────────────
@@ -125,16 +135,21 @@ def detect_refusal(text):
 
 
 def parse(text):
-    """→ (day "DayNN" | None, lop | None, parsed_from | None). parsed_from = chữ gốc khi người dùng không gõ DayNN."""
+    """→ (day "DayNN" | None, lop | None, parsed_from | None, other_days [DayNN]).
+    parsed_from = chữ gốc khi người dùng không gõ DayNN. other_days = các Day khác cũng được nêu (theo thứ tự xuất
+    hiện) — bản này chỉ tổng hợp `day`, các Day còn lại phải báo rõ là chưa tổng hợp, không trộn số nhiều Day."""
     day, parsed_from = None, None
     m = DAY_RE.search(text) or NGAY_RE.search(text)
     if m:
         day = "Day%02d" % int(m.group(1))
         if m.group(0) != day:
             parsed_from = m.group(0).strip()
+    found = sorted(list(DAY_RE.finditer(text)) + list(NGAY_RE.finditer(text)), key=lambda x: x.start())
+    other_days = list(dict.fromkeys("Day%02d" % int(x.group(1)) for x in found))
+    other_days = [d for d in other_days if d != day]
     lm = LOP_RE.search(text)
     lop = lm.group(1).upper() if lm else None
-    return day, lop, parsed_from
+    return day, lop, parsed_from, other_days
 
 
 def notes_from(text):
@@ -227,7 +242,7 @@ def build_result(text):
     text = _norm(text)
     steps = []
     base = {"request_id": "r_" + uuid.uuid4().hex[:8]}
-    day, lop, parsed_from = parse(text)
+    day, lop, parsed_from, other_days = parse(text)
 
     # 1. Chặn đầu vào — trước mọi thứ khác, không gọi model
     reason = detect_refusal(text)
@@ -249,14 +264,17 @@ def build_result(text):
         _step(steps, "tach_tham_so", "Tách tham số", "block", "không thấy Day trong yêu cầu")
         _step(steps, "llm", "Gọi model", "skip", "không gọi model")
         return dict(base, status="thieu_day", options={"days": _day_names()}, trace={"steps": steps})
-    _step(steps, "tach_tham_so", "Tách tham số", "pass", "day=%s · lop=%s%s" % (
-        day, lop or "mọi lớp", " · từ “%s”" % parsed_from if parsed_from else ""))
+    _step(steps, "tach_tham_so", "Tách tham số", "pass", "day=%s · lop=%s%s%s" % (
+        day, lop or "mọi lớp", " · từ “%s”" % parsed_from if parsed_from else "",
+        " · chưa tổng hợp: %s" % ", ".join(other_days) if other_days else ""))
 
     # 3. Lấy dữ liệu
     data = get_wrong_answers(day, lop)
     scope = dict(data["scope"])
     if parsed_from:
         scope["parsed_from"] = parsed_from
+    if other_days:  # không lặng lẽ bỏ Day: ghi rõ Day nào chưa được tổng hợp
+        scope["skipped_days"] = other_days
     if data["flag"] == "khong_co_du_lieu":
         _step(steps, "query", "Lấy câu sai", "block", "%s: 0 lượt — cờ khong_co_du_lieu" % day)
         _step(steps, "llm", "Gọi model", "skip", "không gọi model")
@@ -307,6 +325,13 @@ def _pct(x):
     return ("%.1f" % x).replace(".", ",")
 
 
+def _skipped_text(s):
+    sk = ", ".join(s["skipped_days"])
+    return ("⚠ Yêu cầu nêu nhiều Day: bản này CHỈ tổng hợp %s. %s chưa được tổng hợp — hệ thống không trộn số "
+            "nhiều Day vào một bảng. Gửi riêng từng Day (vd “Tổng hợp câu hỏi học viên hay sai trong %s”) để xem tiếp."
+            % (s["day"], sk, s["skipped_days"][0]))
+
+
 def _scope_line(s):
     lop = "lớp %s" % s["lop"] if s.get("lop") else "mọi lớp"
     nums = []
@@ -319,6 +344,8 @@ def _scope_line(s):
     lines = ["Phạm vi: %s · %s%s" % (s["day"], lop, " (%s)" % " · ".join(nums) if nums else "")]
     if s.get("parsed_from"):
         lines.append("Đã hiểu “%s” là %s." % (s["parsed_from"], s["day"]))
+    if s.get("skipped_days"):
+        lines.append(_skipped_text(s))
     if s.get("lop_synthetic"):
         lines.append("Phân lớp giả lập: số của lớp %s lấy từ bảng gán lớp synthetic, chỉ để chạy thử." % s["lop"])
     if s.get("mau_nho"):
@@ -350,16 +377,17 @@ def render_text(r):
     if st == "thieu_day":
         return ("Bạn muốn xem ngày học nào? Các Day có dữ liệu: %s.\n"
                 "Ví dụ: “Tổng hợp câu hỏi học viên hay sai trong Day04”." % ", ".join(r["options"]["days"]))
+    skipped = ("\n" + _skipped_text(r["scope"])) if r.get("scope", {}).get("skipped_days") else ""
     if st == "khong_co_du_lieu":
-        return ("Chưa có bài nộp cho %s, nên không có gì để tổng hợp.\nCác Day có dữ liệu: %s. Bạn chọn một Day khác nhé."
-                % (r["scope"]["day"], ", ".join(r["options"]["days"])))
+        return ("Chưa có bài nộp cho %s, nên không có gì để tổng hợp.\nCác Day có dữ liệu: %s. Bạn chọn một Day khác nhé.%s"
+                % (r["scope"]["day"], ", ".join(r["options"]["days"]), skipped))
     if st == "khong_co_lop":
         o = r["options"]
         cls = ", ".join(o["classes"]) or "(chưa có bảng gán lớp)"
         return ("Không thấy lớp %s trong %s.\nLớp có bài nộp trong %s: %s%s.\n"
-                "Chọn lại lớp, hoặc chọn “mọi lớp” nếu muốn xem số của cả %s — hệ thống không tự đổi sang số cả Day."
+                "Chọn lại lớp, hoặc chọn “mọi lớp” nếu muốn xem số của cả %s — hệ thống không tự đổi sang số cả Day.%s"
                 % (r["scope"]["lop"], r["scope"]["day"], r["scope"]["day"], cls,
-                   " (phân lớp giả lập)" if o.get("classes_synthetic") else "", r["scope"]["day"]))
+                   " (phân lớp giả lập)" if o.get("classes_synthetic") else "", r["scope"]["day"], skipped))
 
     lines = _scope_line(r["scope"])
     notes = r.get("notes") or []
