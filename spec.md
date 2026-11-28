@@ -170,12 +170,12 @@ Nguồn mọi số: script `evidence/scripts/teacher_wrong_answers.py` (đọc `
   | Ẩn danh từ thiết kế dữ liệu | Code gộp theo câu trước khi gọi model, không có `L0xxx`. Code chặn đầu vào với yêu cầu đòi tên / danh sách học viên (ô đầu tiên trên sơ đồ) |
 
 - Phần nào còn giả — ghi rõ, không giả làm thật:
-  - **`finishForms` là bảng bài nộp ở hệ thống thật, chưa có trong repo và không có trong data BTC.** Bản chạy thử cho `get_wrong_answers` sẽ đọc `data/wrong_answers_summary.json` (**chưa dựng**, xem `data/DATA_CARD.md` Dataset 2), file do script tổng hợp từ `data/preclass/answers.csv` (`was_correct = False`, `lan_thu = 1`) và không chứa mã `L0xxx`.
-  - **Data BTC không có cột lớp.** `answers.csv` và `learners.csv` (`hv`, `created_date`) không gắn học viên với lớp. Lớp ở `data/training-ops/` (L3A, L3B, L2A, L2B) là dữ liệu giả của một khoá khác và không nối được với `hv`. Vì vậy **nhánh lọc theo lớp chưa chạy được trên data thật**. Cần bảng `hv → lop` từ BTC / giảng viên, hoặc một bảng gán lớp tự dựng gắn nhãn `synthetic` và ghi vào `data/DATA_CARD.md`. "H201" là mã ví dụ, chưa xác nhận là mã lớp thật.
+  - **`finishForms` là bảng bài nộp ở hệ thống thật, chưa có trong repo và không có trong data BTC.** Bản chạy thử cho `get_wrong_answers` đọc `data/wrong_answers_summary.json` (`data/DATA_CARD.md` Dataset 2, dựng bằng `python data/build_summary.py`), file do script tổng hợp từ `data/preclass/answers.csv` (`was_correct = False`, `lan_thu = 1`) và không chứa mã `L0xxx`.
+  - **Data BTC không có cột lớp.** `answers.csv` và `learners.csv` (`hv`, `created_date`) không gắn học viên với lớp. Lớp ở `data/training-ops/` (L3A, L3B, L2A, L2B) là dữ liệu giả của một khoá khác và không nối được với `hv`. Vì vậy **nhánh lọc theo lớp chưa chạy được trên data thật**. Bản chạy thử dùng bảng gán lớp tự dựng H201 / H202, nhãn `synthetic` (`data/DATA_CARD.md` Dataset 3); số theo lớp chỉ kiểm được code lọc đúng. Muốn số thật cần bảng `hv → lop` từ BTC / giảng viên. "H201" là mã ví dụ, chưa xác nhận là mã lớp thật.
   - **Data chỉ có mã câu `ref`** (vd `d04-on-cot-hai`), không có nội dung câu hay đáp án, nên gợi ý chữa chỉ dựa trên `ref` + `kc_code`. Muốn gợi ý sát hơn thì cần ngân hàng câu hỏi.
-  - `codebase/tools.py` chưa có 3 hàm trên. `codebase/agent.py` còn là workflow ví dụ (`SYSTEM = ""`), chưa có chặn đầu vào, tách Day/lớp hay bước kiểm trích dẫn.
+  - `codebase/tools.py` có đủ 3 hàm trên. `codebase/agent.py` chạy đúng sơ đồ: chặn đầu vào và tách Day/lớp bằng regex, gọi model một lần với số đã gộp theo câu, kiểm trích dẫn bằng code (lệch thì `fallback`).
   - Đã nối model thật trong `codebase/ai.py` (gemini / openai / openrouter / anthropic / ollama, chọn theo `.env`).
-  - Nút `[Duyệt / Sửa / Bỏ qua]` chỉ là dòng chữ cuối output CLI, chưa có giao diện bấm.
+  - Giao diện web (`frontend/`, chạy qua `python server.py`) có nút `[Duyệt / Sửa / Bỏ qua]` bấm được, nhưng kết quả duyệt chỉ lưu ở trình duyệt (localStorage), không ghi vào hệ thống nào. CLI vẫn chỉ in dòng chữ.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 
@@ -240,7 +240,7 @@ Nguồn mọi số: script `evidence/scripts/teacher_wrong_answers.py` (đọc `
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-|  |  |  |
+| 28/11 | Viết BE: `data/build_summary.py` → `data/wrong_answers_summary.json` (Dataset 2 + phân lớp `synthetic` Dataset 3), 3 công cụ trong `codebase/tools.py`, luồng `codebase/agent.py` theo §4 (trả thêm khoá `result` cho giao diện), `server.py` nối `frontend/` với `answer()` | §4 "Phần nào còn giả": công cụ và luồng còn là ví dụ; FE cần BE theo `frontend/API_CONTRACT.md`. Không đổi chuẩn "đạt", câu thử hay metric |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

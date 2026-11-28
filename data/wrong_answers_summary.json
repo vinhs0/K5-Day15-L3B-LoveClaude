@@ -1,0 +1,4273 @@
+{
+ "meta": {
+  "nguon": "answers.csv (data BTC), lan_thu = 1, was_correct = True/False, gộp theo (Day, ref)",
+  "script": "data/build_summary.py",
+  "ngay_dung": "2026-11-28",
+  "lop_synthetic": true,
+  "lop_ghi_chu": "by_lop là phân lớp GIẢ LẬP (seed 42, H201 / H202), data BTC không có cột lớp — chỉ để chạy thử nhánh có lớp, không dùng làm bằng chứng",
+  "classes": [
+   "H201",
+   "H202"
+  ]
+ },
+ "days": {
+  "Day01": {
+   "hoc_vien": 65,
+   "luot": 614,
+   "sai": 71,
+   "so_cau": 16,
+   "items": [
+    {
+     "ref": "d01-on-chatbot-la-ung-dung",
+     "kc_code": "chatbot_is_app_around_model",
+     "nguon": "pre_post_post",
+     "sai": 16,
+     "n": 41
+    },
+    {
+     "ref": "d01-on-ba-yeu-to-hoi-tu",
+     "kc_code": "ai_boom_data_architecture_hardware",
+     "nguon": "pre_post_post",
+     "sai": 8,
+     "n": 40
+    },
+    {
+     "ref": "d01-on-so-lan-chay-vong-lap",
+     "kc_code": "token_generation_loop_count",
+     "nguon": "pre_post_post",
+     "sai": 8,
+     "n": 40
+    },
+    {
+     "ref": "d01-on-chon-tang-model",
+     "kc_code": "model_tier_selection",
+     "nguon": "pre_post_post",
+     "sai": 8,
+     "n": 35
+    },
+    {
+     "ref": "d01-on-attention-theo-ngu-canh",
+     "kc_code": "attention_context_representation",
+     "nguon": "pre_post_post",
+     "sai": 7,
+     "n": 36
+    },
+    {
+     "ref": "d01-on-temperature-khong-sua-sai",
+     "kc_code": "temperature_stability_not_truth",
+     "nguon": "pre_post_post",
+     "sai": 7,
+     "n": 36
+    },
+    {
+     "ref": "d01-on-giu-ban-sach",
+     "kc_code": "context_keep_table_clean",
+     "nguon": "pre_post_post",
+     "sai": 5,
+     "n": 35
+    },
+    {
+     "ref": "d01-on-bi-cat-giua-chung",
+     "kc_code": "stop_reason_output_limit",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 36
+    },
+    {
+     "ref": "d01-on-tri-nho-o-ung-dung",
+     "kc_code": "memory_lives_in_the_app",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 35
+    },
+    {
+     "ref": "d01-on-agent-can-cong-cu",
+     "kc_code": "agent_tools_and_loop",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 35
+    },
+    {
+     "ref": "d01-on-tinh-chi-phi",
+     "kc_code": "token_cost_input_output",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 35
+    },
+    {
+     "ref": "d01-on-tu-tin-khong-phai-dung",
+     "kc_code": "cutoff_and_hallucination",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 35
+    },
+    {
+     "ref": "lab:d01-lab-ban-la-llm:tu-sinh-cau",
+     "kc_code": "token_generation_loop_and_temperature",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 51
+    },
+    {
+     "ref": "lab:d01-lab-ban-la-llm:doan-roi-chay",
+     "kc_code": "token_generation_loop_and_temperature",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 44
+    },
+    {
+     "ref": "lab:d01-lab-xep-ban-context:vong-2",
+     "kc_code": "context_window_budget_and_selection",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 41
+    },
+    {
+     "ref": "lab:d01-lab-xep-ban-context:vong-1",
+     "kc_code": "context_window_budget_and_selection",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 39
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 36,
+     "luot": 349,
+     "sai": 37,
+     "so_cau": 16,
+     "items": [
+      {
+       "ref": "d01-on-chatbot-la-ung-dung",
+       "kc_code": "chatbot_is_app_around_model",
+       "nguon": "pre_post_post",
+       "sai": 10,
+       "n": 24
+      },
+      {
+       "ref": "d01-on-attention-theo-ngu-canh",
+       "kc_code": "attention_context_representation",
+       "nguon": "pre_post_post",
+       "sai": 5,
+       "n": 21
+      },
+      {
+       "ref": "d01-on-temperature-khong-sua-sai",
+       "kc_code": "temperature_stability_not_truth",
+       "nguon": "pre_post_post",
+       "sai": 5,
+       "n": 21
+      },
+      {
+       "ref": "d01-on-chon-tang-model",
+       "kc_code": "model_tier_selection",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 20
+      },
+      {
+       "ref": "d01-on-ba-yeu-to-hoi-tu",
+       "kc_code": "ai_boom_data_architecture_hardware",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 23
+      },
+      {
+       "ref": "d01-on-so-lan-chay-vong-lap",
+       "kc_code": "token_generation_loop_count",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 23
+      },
+      {
+       "ref": "d01-on-tinh-chi-phi",
+       "kc_code": "token_cost_input_output",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 20
+      },
+      {
+       "ref": "d01-on-tu-tin-khong-phai-dung",
+       "kc_code": "cutoff_and_hallucination",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 20
+      },
+      {
+       "ref": "d01-on-bi-cat-giua-chung",
+       "kc_code": "stop_reason_output_limit",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 21
+      },
+      {
+       "ref": "d01-on-agent-can-cong-cu",
+       "kc_code": "agent_tools_and_loop",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 20
+      },
+      {
+       "ref": "d01-on-giu-ban-sach",
+       "kc_code": "context_keep_table_clean",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 20
+      },
+      {
+       "ref": "lab:d01-lab-ban-la-llm:tu-sinh-cau",
+       "kc_code": "token_generation_loop_and_temperature",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 28
+      },
+      {
+       "ref": "lab:d01-lab-ban-la-llm:doan-roi-chay",
+       "kc_code": "token_generation_loop_and_temperature",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 24
+      },
+      {
+       "ref": "lab:d01-lab-xep-ban-context:vong-1",
+       "kc_code": "context_window_budget_and_selection",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 22
+      },
+      {
+       "ref": "lab:d01-lab-xep-ban-context:vong-2",
+       "kc_code": "context_window_budget_and_selection",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 22
+      },
+      {
+       "ref": "d01-on-tri-nho-o-ung-dung",
+       "kc_code": "memory_lives_in_the_app",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 20
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 29,
+     "luot": 265,
+     "sai": 34,
+     "so_cau": 16,
+     "items": [
+      {
+       "ref": "d01-on-chatbot-la-ung-dung",
+       "kc_code": "chatbot_is_app_around_model",
+       "nguon": "pre_post_post",
+       "sai": 6,
+       "n": 17
+      },
+      {
+       "ref": "d01-on-ba-yeu-to-hoi-tu",
+       "kc_code": "ai_boom_data_architecture_hardware",
+       "nguon": "pre_post_post",
+       "sai": 5,
+       "n": 17
+      },
+      {
+       "ref": "d01-on-so-lan-chay-vong-lap",
+       "kc_code": "token_generation_loop_count",
+       "nguon": "pre_post_post",
+       "sai": 5,
+       "n": 17
+      },
+      {
+       "ref": "d01-on-chon-tang-model",
+       "kc_code": "model_tier_selection",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 15
+      },
+      {
+       "ref": "d01-on-giu-ban-sach",
+       "kc_code": "context_keep_table_clean",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 15
+      },
+      {
+       "ref": "d01-on-tri-nho-o-ung-dung",
+       "kc_code": "memory_lives_in_the_app",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 15
+      },
+      {
+       "ref": "d01-on-attention-theo-ngu-canh",
+       "kc_code": "attention_context_representation",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 15
+      },
+      {
+       "ref": "d01-on-bi-cat-giua-chung",
+       "kc_code": "stop_reason_output_limit",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 15
+      },
+      {
+       "ref": "d01-on-temperature-khong-sua-sai",
+       "kc_code": "temperature_stability_not_truth",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 15
+      },
+      {
+       "ref": "d01-on-agent-can-cong-cu",
+       "kc_code": "agent_tools_and_loop",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 15
+      },
+      {
+       "ref": "lab:d01-lab-ban-la-llm:tu-sinh-cau",
+       "kc_code": "token_generation_loop_and_temperature",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 23
+      },
+      {
+       "ref": "lab:d01-lab-ban-la-llm:doan-roi-chay",
+       "kc_code": "token_generation_loop_and_temperature",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 20
+      },
+      {
+       "ref": "lab:d01-lab-xep-ban-context:vong-2",
+       "kc_code": "context_window_budget_and_selection",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 19
+      },
+      {
+       "ref": "lab:d01-lab-xep-ban-context:vong-1",
+       "kc_code": "context_window_budget_and_selection",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 17
+      },
+      {
+       "ref": "d01-on-tinh-chi-phi",
+       "kc_code": "token_cost_input_output",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 15
+      },
+      {
+       "ref": "d01-on-tu-tin-khong-phai-dung",
+       "kc_code": "cutoff_and_hallucination",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 15
+      }
+     ]
+    }
+   }
+  },
+  "Day02": {
+   "hoc_vien": 33,
+   "luot": 320,
+   "sai": 55,
+   "so_cau": 17,
+   "items": [
+    {
+     "ref": "d02-on-can-agent",
+     "kc_code": "select_rule_workflow_agent_level",
+     "nguon": "pre_post_post",
+     "sai": 8,
+     "n": 23
+    },
+    {
+     "ref": "d02-on-truong-ranh-gioi",
+     "kc_code": "complete_ai_problem_statement",
+     "nguon": "pre_post_post",
+     "sai": 8,
+     "n": 23
+    },
+    {
+     "ref": "d02-on-nghieng-ve-recall",
+     "kc_code": "construct_eval_plan",
+     "nguon": "pre_post_post",
+     "sai": 7,
+     "n": 23
+    },
+    {
+     "ref": "d02-on-ai-co-loi-the",
+     "kc_code": "evaluate_ai_fit_and_alternatives",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 25
+    },
+    {
+     "ref": "d02-on-chi-so-dau-ra",
+     "kc_code": "output_input_metric_design",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 25
+    },
+    {
+     "ref": "d02-on-kim-cuong-thu-nhat",
+     "kc_code": "double_diamond_problem_discovery",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 25
+    },
+    {
+     "ref": "lab:d02-lab-chon-muc-giai-phap:chon-muc",
+     "kc_code": "select_rule_workflow_agent_level",
+     "nguon": "thuc_hanh",
+     "sai": 4,
+     "n": 8
+    },
+    {
+     "ref": "lab:d02-lab-chon-muc-giai-phap:chon-sai",
+     "kc_code": "select_rule_workflow_agent_level",
+     "nguon": "thuc_hanh",
+     "sai": 4,
+     "n": 6
+    },
+    {
+     "ref": "d02-on-thieu-hien-trang",
+     "kc_code": "quantify_pain_baseline_target_measurement",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 25
+    },
+    {
+     "ref": "d02-on-chua-ai-chiu-trach-nhiem",
+     "kc_code": "make_go_not_yet_no_go_decision",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 22
+    },
+    {
+     "ref": "lab:d02-lab-cham-gate:cham",
+     "kc_code": "make_go_not_yet_no_go_decision",
+     "nguon": "thuc_hanh",
+     "sai": 2,
+     "n": 3
+    },
+    {
+     "ref": "lab:d02-lab-cham-gate:truong-quyet-dinh",
+     "kc_code": "make_go_not_yet_no_go_decision",
+     "nguon": "thuc_hanh",
+     "sai": 2,
+     "n": 3
+    },
+    {
+     "ref": "d02-on-hoi-truoc-khi-lam",
+     "kc_code": "problem_first_discovery",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 25
+    },
+    {
+     "ref": "d02-on-loi-ngam-quy-che",
+     "kc_code": "design_ai_failure_resilience",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 23
+    },
+    {
+     "ref": "d02-on-ho-tro-co-nguoi-duyet",
+     "kc_code": "define_scope_boundary_and_hitl",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 24
+    },
+    {
+     "ref": "lab:d02-lab-ban-dieu-phoi:chay-mot-tuan",
+     "kc_code": "select_rule_workflow_agent_level",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 19
+    },
+    {
+     "ref": "lab:d02-lab-hoi-dong-gate:dua-ra-hoi-dong",
+     "kc_code": "make_go_not_yet_no_go_decision",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 18
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 18,
+     "luot": 191,
+     "sai": 35,
+     "so_cau": 15,
+     "items": [
+      {
+       "ref": "d02-on-can-agent",
+       "kc_code": "select_rule_workflow_agent_level",
+       "nguon": "pre_post_post",
+       "sai": 7,
+       "n": 14
+      },
+      {
+       "ref": "d02-on-truong-ranh-gioi",
+       "kc_code": "complete_ai_problem_statement",
+       "nguon": "pre_post_post",
+       "sai": 7,
+       "n": 14
+      },
+      {
+       "ref": "d02-on-ai-co-loi-the",
+       "kc_code": "evaluate_ai_fit_and_alternatives",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 16
+      },
+      {
+       "ref": "d02-on-chi-so-dau-ra",
+       "kc_code": "output_input_metric_design",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 16
+      },
+      {
+       "ref": "d02-on-nghieng-ve-recall",
+       "kc_code": "construct_eval_plan",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 14
+      },
+      {
+       "ref": "d02-on-kim-cuong-thu-nhat",
+       "kc_code": "double_diamond_problem_discovery",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 16
+      },
+      {
+       "ref": "d02-on-chua-ai-chiu-trach-nhiem",
+       "kc_code": "make_go_not_yet_no_go_decision",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 13
+      },
+      {
+       "ref": "d02-on-hoi-truoc-khi-lam",
+       "kc_code": "problem_first_discovery",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 16
+      },
+      {
+       "ref": "d02-on-thieu-hien-trang",
+       "kc_code": "quantify_pain_baseline_target_measurement",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 16
+      },
+      {
+       "ref": "lab:d02-lab-chon-muc-giai-phap:chon-muc",
+       "kc_code": "select_rule_workflow_agent_level",
+       "nguon": "thuc_hanh",
+       "sai": 1,
+       "n": 2
+      },
+      {
+       "ref": "lab:d02-lab-chon-muc-giai-phap:chon-sai",
+       "kc_code": "select_rule_workflow_agent_level",
+       "nguon": "thuc_hanh",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d02-on-ho-tro-co-nguoi-duyet",
+       "kc_code": "define_scope_boundary_and_hitl",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 15
+      },
+      {
+       "ref": "d02-on-loi-ngam-quy-che",
+       "kc_code": "design_ai_failure_resilience",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 14
+      },
+      {
+       "ref": "lab:d02-lab-ban-dieu-phoi:chay-mot-tuan",
+       "kc_code": "select_rule_workflow_agent_level",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 13
+      },
+      {
+       "ref": "lab:d02-lab-hoi-dong-gate:dua-ra-hoi-dong",
+       "kc_code": "make_go_not_yet_no_go_decision",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 11
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 15,
+     "luot": 129,
+     "sai": 20,
+     "so_cau": 17,
+     "items": [
+      {
+       "ref": "d02-on-nghieng-ve-recall",
+       "kc_code": "construct_eval_plan",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 9
+      },
+      {
+       "ref": "lab:d02-lab-chon-muc-giai-phap:chon-muc",
+       "kc_code": "select_rule_workflow_agent_level",
+       "nguon": "thuc_hanh",
+       "sai": 3,
+       "n": 6
+      },
+      {
+       "ref": "lab:d02-lab-chon-muc-giai-phap:chon-sai",
+       "kc_code": "select_rule_workflow_agent_level",
+       "nguon": "thuc_hanh",
+       "sai": 3,
+       "n": 5
+      },
+      {
+       "ref": "d02-on-thieu-hien-trang",
+       "kc_code": "quantify_pain_baseline_target_measurement",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 9
+      },
+      {
+       "ref": "lab:d02-lab-cham-gate:cham",
+       "kc_code": "make_go_not_yet_no_go_decision",
+       "nguon": "thuc_hanh",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "lab:d02-lab-cham-gate:truong-quyet-dinh",
+       "kc_code": "make_go_not_yet_no_go_decision",
+       "nguon": "thuc_hanh",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d02-on-can-agent",
+       "kc_code": "select_rule_workflow_agent_level",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d02-on-chua-ai-chiu-trach-nhiem",
+       "kc_code": "make_go_not_yet_no_go_decision",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d02-on-kim-cuong-thu-nhat",
+       "kc_code": "double_diamond_problem_discovery",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d02-on-loi-ngam-quy-che",
+       "kc_code": "design_ai_failure_resilience",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d02-on-truong-ranh-gioi",
+       "kc_code": "complete_ai_problem_statement",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d02-on-ai-co-loi-the",
+       "kc_code": "evaluate_ai_fit_and_alternatives",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 9
+      },
+      {
+       "ref": "d02-on-chi-so-dau-ra",
+       "kc_code": "output_input_metric_design",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 9
+      },
+      {
+       "ref": "d02-on-ho-tro-co-nguoi-duyet",
+       "kc_code": "define_scope_boundary_and_hitl",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 9
+      },
+      {
+       "ref": "d02-on-hoi-truoc-khi-lam",
+       "kc_code": "problem_first_discovery",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 9
+      },
+      {
+       "ref": "lab:d02-lab-hoi-dong-gate:dua-ra-hoi-dong",
+       "kc_code": "make_go_not_yet_no_go_decision",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 7
+      },
+      {
+       "ref": "lab:d02-lab-ban-dieu-phoi:chay-mot-tuan",
+       "kc_code": "select_rule_workflow_agent_level",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 6
+      }
+     ]
+    }
+   }
+  },
+  "Day03": {
+   "hoc_vien": 37,
+   "luot": 301,
+   "sai": 52,
+   "so_cau": 15,
+   "items": [
+    {
+     "ref": "d03-on-tong-5-diem",
+     "kc_code": "agentic_fit_scoring_decision",
+     "nguon": "pre_post_post",
+     "sai": 12,
+     "n": 20
+    },
+    {
+     "ref": "d03-on-buoc-quan-sat",
+     "kc_code": "react_reasoning_acting_pattern",
+     "nguon": "pre_post_post",
+     "sai": 9,
+     "n": 18
+    },
+    {
+     "ref": "d03-on-dung-dung-luc",
+     "kc_code": "trace_based_agent_evaluation",
+     "nguon": "pre_post_post",
+     "sai": 6,
+     "n": 17
+    },
+    {
+     "ref": "d03-on-tong-dai-bam-phim",
+     "kc_code": "ai_system_spectrum_classification",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 24
+    },
+    {
+     "ref": "d03-on-quyet-dinh-dong",
+     "kc_code": "agentic_fit_criteria",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 21
+    },
+    {
+     "ref": "d03-on-khoi-tri-nho",
+     "kc_code": "agent_architecture_components",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 20
+    },
+    {
+     "ref": "d03-on-goi-trung",
+     "kc_code": "agent_loop_guardrails",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 17
+    },
+    {
+     "ref": "d03-on-tham-so-rang-buoc",
+     "kc_code": "well_defined_tool_specification",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 18
+    },
+    {
+     "ref": "d03-on-dau-la-agent",
+     "kc_code": "agent_boundary_condition",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 23
+    },
+    {
+     "ref": "d03-on-dang-voi-chi-phi",
+     "kc_code": "agent_cost_accuracy_tradeoff",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 17
+    },
+    {
+     "ref": "d03-on-mo-hinh-lai",
+     "kc_code": "hybrid_chatbot_agent_routing",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 17
+    },
+    {
+     "ref": "lab:d03-lab-ban-la-agent:tu-di-vong-lap",
+     "kc_code": "react_trace_interpretation",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 25
+    },
+    {
+     "ref": "lab:d03-lab-can-agentic-fit:can-ba-bai-toan",
+     "kc_code": "agentic_fit_scoring_decision",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 25
+    },
+    {
+     "ref": "lab:d03-lab-ban-la-agent:khi-cong-cu-loi",
+     "kc_code": "react_trace_interpretation",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 21
+    },
+    {
+     "ref": "d03-on-ket-qua-rong",
+     "kc_code": "react_trace_interpretation",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 18
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 19,
+     "luot": 144,
+     "sai": 24,
+     "so_cau": 15,
+     "items": [
+      {
+       "ref": "d03-on-tong-5-diem",
+       "kc_code": "agentic_fit_scoring_decision",
+       "nguon": "pre_post_post",
+       "sai": 5,
+       "n": 9
+      },
+      {
+       "ref": "d03-on-buoc-quan-sat",
+       "kc_code": "react_reasoning_acting_pattern",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 8
+      },
+      {
+       "ref": "d03-on-khoi-tri-nho",
+       "kc_code": "agent_architecture_components",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 9
+      },
+      {
+       "ref": "d03-on-tong-dai-bam-phim",
+       "kc_code": "ai_system_spectrum_classification",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 13
+      },
+      {
+       "ref": "d03-on-dau-la-agent",
+       "kc_code": "agent_boundary_condition",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 12
+      },
+      {
+       "ref": "d03-on-dung-dung-luc",
+       "kc_code": "trace_based_agent_evaluation",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 8
+      },
+      {
+       "ref": "d03-on-goi-trung",
+       "kc_code": "agent_loop_guardrails",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 8
+      },
+      {
+       "ref": "d03-on-tham-so-rang-buoc",
+       "kc_code": "well_defined_tool_specification",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 8
+      },
+      {
+       "ref": "d03-on-quyet-dinh-dong",
+       "kc_code": "agentic_fit_criteria",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 10
+      },
+      {
+       "ref": "d03-on-mo-hinh-lai",
+       "kc_code": "hybrid_chatbot_agent_routing",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 8
+      },
+      {
+       "ref": "lab:d03-lab-can-agentic-fit:can-ba-bai-toan",
+       "kc_code": "agentic_fit_scoring_decision",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 13
+      },
+      {
+       "ref": "lab:d03-lab-ban-la-agent:khi-cong-cu-loi",
+       "kc_code": "react_trace_interpretation",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 11
+      },
+      {
+       "ref": "lab:d03-lab-ban-la-agent:tu-di-vong-lap",
+       "kc_code": "react_trace_interpretation",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 11
+      },
+      {
+       "ref": "d03-on-dang-voi-chi-phi",
+       "kc_code": "agent_cost_accuracy_tradeoff",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 8
+      },
+      {
+       "ref": "d03-on-ket-qua-rong",
+       "kc_code": "react_trace_interpretation",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 8
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 18,
+     "luot": 157,
+     "sai": 28,
+     "so_cau": 15,
+     "items": [
+      {
+       "ref": "d03-on-tong-5-diem",
+       "kc_code": "agentic_fit_scoring_decision",
+       "nguon": "pre_post_post",
+       "sai": 7,
+       "n": 11
+      },
+      {
+       "ref": "d03-on-buoc-quan-sat",
+       "kc_code": "react_reasoning_acting_pattern",
+       "nguon": "pre_post_post",
+       "sai": 5,
+       "n": 10
+      },
+      {
+       "ref": "d03-on-dung-dung-luc",
+       "kc_code": "trace_based_agent_evaluation",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 9
+      },
+      {
+       "ref": "d03-on-quyet-dinh-dong",
+       "kc_code": "agentic_fit_criteria",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 11
+      },
+      {
+       "ref": "d03-on-tong-dai-bam-phim",
+       "kc_code": "ai_system_spectrum_classification",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 11
+      },
+      {
+       "ref": "d03-on-dang-voi-chi-phi",
+       "kc_code": "agent_cost_accuracy_tradeoff",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 9
+      },
+      {
+       "ref": "d03-on-goi-trung",
+       "kc_code": "agent_loop_guardrails",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 9
+      },
+      {
+       "ref": "d03-on-khoi-tri-nho",
+       "kc_code": "agent_architecture_components",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 11
+      },
+      {
+       "ref": "d03-on-tham-so-rang-buoc",
+       "kc_code": "well_defined_tool_specification",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 10
+      },
+      {
+       "ref": "d03-on-mo-hinh-lai",
+       "kc_code": "hybrid_chatbot_agent_routing",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "lab:d03-lab-ban-la-agent:tu-di-vong-lap",
+       "kc_code": "react_trace_interpretation",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 14
+      },
+      {
+       "ref": "lab:d03-lab-can-agentic-fit:can-ba-bai-toan",
+       "kc_code": "agentic_fit_scoring_decision",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 12
+      },
+      {
+       "ref": "d03-on-dau-la-agent",
+       "kc_code": "agent_boundary_condition",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 11
+      },
+      {
+       "ref": "d03-on-ket-qua-rong",
+       "kc_code": "react_trace_interpretation",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 10
+      },
+      {
+       "ref": "lab:d03-lab-ban-la-agent:khi-cong-cu-loi",
+       "kc_code": "react_trace_interpretation",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 10
+      }
+     ]
+    }
+   }
+  },
+  "Day04": {
+   "hoc_vien": 38,
+   "luot": 382,
+   "sai": 61,
+   "so_cau": 18,
+   "items": [
+    {
+     "ref": "d04-on-cot-hai",
+     "kc_code": "cot_task_fit",
+     "nguon": "pre_post_post",
+     "sai": 11,
+     "n": 27
+    },
+    {
+     "ref": "d04-on-phan-constraints",
+     "kc_code": "system_prompt_contract",
+     "nguon": "pre_post_post",
+     "sai": 9,
+     "n": 27
+    },
+    {
+     "ref": "d04-on-thu-zero-shot",
+     "kc_code": "zero_one_few_shot_selection",
+     "nguon": "pre_post_post",
+     "sai": 6,
+     "n": 27
+    },
+    {
+     "ref": "d04-on-ai-chay-tool",
+     "kc_code": "tool_calling_flow",
+     "nguon": "pre_post_post",
+     "sai": 6,
+     "n": 26
+    },
+    {
+     "ref": "d04-on-loai-prompt",
+     "kc_code": "prompt_scope_types",
+     "nguon": "pre_post_post",
+     "sai": 5,
+     "n": 27
+    },
+    {
+     "ref": "lab:d04-lab-soi-system-prompt:xep-phan",
+     "kc_code": "system_prompt_antipatterns",
+     "nguon": "thuc_hanh",
+     "sai": 5,
+     "n": 7
+    },
+    {
+     "ref": "d04-on-bo-test",
+     "kc_code": "prompt_evaluation_versioning",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 26
+    },
+    {
+     "ref": "d04-on-memory-chon-loc",
+     "kc_code": "memory_injection",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 26
+    },
+    {
+     "ref": "d04-on-tool-qua-nho",
+     "kc_code": "tool_granularity",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 25
+    },
+    {
+     "ref": "lab:d04-lab-thiet-ke-tool:soi-mo-ta",
+     "kc_code": "reliable_tool_design_principles",
+     "nguon": "thuc_hanh",
+     "sai": 3,
+     "n": 3
+    },
+    {
+     "ref": "d04-on-the-du-lieu",
+     "kc_code": "structured_prompting",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 26
+    },
+    {
+     "ref": "lab:d04-lab-soi-system-prompt:tim-loi",
+     "kc_code": "system_prompt_antipatterns",
+     "nguon": "thuc_hanh",
+     "sai": 2,
+     "n": 7
+    },
+    {
+     "ref": "d04-on-prompt-cu-the",
+     "kc_code": "prompt_quality_specificity",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 27
+    },
+    {
+     "ref": "lab:d04-lab-thiet-ke-tool:do-chi-tiet",
+     "kc_code": "reliable_tool_design_principles",
+     "nguon": "thuc_hanh",
+     "sai": 1,
+     "n": 3
+    },
+    {
+     "ref": "d04-on-doan-giua",
+     "kc_code": "context_window_management",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 26
+    },
+    {
+     "ref": "d04-on-qua-tai",
+     "kc_code": "system_prompt_antipatterns",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 26
+    },
+    {
+     "ref": "lab:d04-lab-thu-system-prompt:chay-bo-test",
+     "kc_code": "system_prompt_antipatterns",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 26
+    },
+    {
+     "ref": "lab:d04-lab-ban-thiet-ke-tool:chay-sau-tin",
+     "kc_code": "reliable_tool_design_principles",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 20
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 19,
+     "luot": 174,
+     "sai": 34,
+     "so_cau": 16,
+     "items": [
+      {
+       "ref": "d04-on-cot-hai",
+       "kc_code": "cot_task_fit",
+       "nguon": "pre_post_post",
+       "sai": 7,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-phan-constraints",
+       "kc_code": "system_prompt_contract",
+       "nguon": "pre_post_post",
+       "sai": 6,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-ai-chay-tool",
+       "kc_code": "tool_calling_flow",
+       "nguon": "pre_post_post",
+       "sai": 5,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-thu-zero-shot",
+       "kc_code": "zero_one_few_shot_selection",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-bo-test",
+       "kc_code": "prompt_evaluation_versioning",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-memory-chon-loc",
+       "kc_code": "memory_injection",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-loai-prompt",
+       "kc_code": "prompt_scope_types",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 12
+      },
+      {
+       "ref": "lab:d04-lab-soi-system-prompt:xep-phan",
+       "kc_code": "system_prompt_antipatterns",
+       "nguon": "thuc_hanh",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d04-on-the-du-lieu",
+       "kc_code": "structured_prompting",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 12
+      },
+      {
+       "ref": "lab:d04-lab-soi-system-prompt:tim-loi",
+       "kc_code": "system_prompt_antipatterns",
+       "nguon": "thuc_hanh",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "lab:d04-lab-thu-system-prompt:chay-bo-test",
+       "kc_code": "system_prompt_antipatterns",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 14
+      },
+      {
+       "ref": "d04-on-doan-giua",
+       "kc_code": "context_window_management",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-prompt-cu-the",
+       "kc_code": "prompt_quality_specificity",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-qua-tai",
+       "kc_code": "system_prompt_antipatterns",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 12
+      },
+      {
+       "ref": "d04-on-tool-qua-nho",
+       "kc_code": "tool_granularity",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 12
+      },
+      {
+       "ref": "lab:d04-lab-ban-thiet-ke-tool:chay-sau-tin",
+       "kc_code": "reliable_tool_design_principles",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 10
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 19,
+     "luot": 208,
+     "sai": 27,
+     "so_cau": 18,
+     "items": [
+      {
+       "ref": "d04-on-cot-hai",
+       "kc_code": "cot_task_fit",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 15
+      },
+      {
+       "ref": "d04-on-loai-prompt",
+       "kc_code": "prompt_scope_types",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 15
+      },
+      {
+       "ref": "d04-on-phan-constraints",
+       "kc_code": "system_prompt_contract",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 15
+      },
+      {
+       "ref": "d04-on-tool-qua-nho",
+       "kc_code": "tool_granularity",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 13
+      },
+      {
+       "ref": "lab:d04-lab-soi-system-prompt:xep-phan",
+       "kc_code": "system_prompt_antipatterns",
+       "nguon": "thuc_hanh",
+       "sai": 3,
+       "n": 4
+      },
+      {
+       "ref": "lab:d04-lab-thiet-ke-tool:soi-mo-ta",
+       "kc_code": "reliable_tool_design_principles",
+       "nguon": "thuc_hanh",
+       "sai": 3,
+       "n": 3
+      },
+      {
+       "ref": "d04-on-thu-zero-shot",
+       "kc_code": "zero_one_few_shot_selection",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 15
+      },
+      {
+       "ref": "d04-on-prompt-cu-the",
+       "kc_code": "prompt_quality_specificity",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 15
+      },
+      {
+       "ref": "d04-on-ai-chay-tool",
+       "kc_code": "tool_calling_flow",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 14
+      },
+      {
+       "ref": "d04-on-bo-test",
+       "kc_code": "prompt_evaluation_versioning",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 14
+      },
+      {
+       "ref": "d04-on-the-du-lieu",
+       "kc_code": "structured_prompting",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 14
+      },
+      {
+       "ref": "lab:d04-lab-soi-system-prompt:tim-loi",
+       "kc_code": "system_prompt_antipatterns",
+       "nguon": "thuc_hanh",
+       "sai": 1,
+       "n": 4
+      },
+      {
+       "ref": "lab:d04-lab-thiet-ke-tool:do-chi-tiet",
+       "kc_code": "reliable_tool_design_principles",
+       "nguon": "thuc_hanh",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d04-on-doan-giua",
+       "kc_code": "context_window_management",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 14
+      },
+      {
+       "ref": "d04-on-memory-chon-loc",
+       "kc_code": "memory_injection",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 14
+      },
+      {
+       "ref": "d04-on-qua-tai",
+       "kc_code": "system_prompt_antipatterns",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 14
+      },
+      {
+       "ref": "lab:d04-lab-thu-system-prompt:chay-bo-test",
+       "kc_code": "system_prompt_antipatterns",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 12
+      },
+      {
+       "ref": "lab:d04-lab-ban-thiet-ke-tool:chay-sau-tin",
+       "kc_code": "reliable_tool_design_principles",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 10
+      }
+     ]
+    }
+   }
+  },
+  "Day05": {
+   "hoc_vien": 30,
+   "luot": 223,
+   "sai": 55,
+   "so_cau": 14,
+   "items": [
+    {
+     "ref": "d05-on-cot-canvas",
+     "kc_code": "ai_product_canvas",
+     "nguon": "pre_post_post",
+     "sai": 12,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-tin-hieu-ngam",
+     "kc_code": "feedback_signal_types",
+     "nguon": "pre_post_post",
+     "sai": 8,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-khong-doi-code",
+     "kc_code": "ai_uncertainty_layers",
+     "nguon": "pre_post_post",
+     "sai": 7,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-nguoi-duyet-cho-co",
+     "kc_code": "human_reviewer_role_design",
+     "nguon": "pre_post_post",
+     "sai": 6,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-chon-nguong",
+     "kc_code": "threshold_by_error_cost",
+     "nguon": "pre_post_post",
+     "sai": 5,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-don-bay-niem-tin",
+     "kc_code": "trust_calibration_levers",
+     "nguon": "pre_post_post",
+     "sai": 5,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-cung-cau-hai-dap",
+     "kc_code": "ai_vs_rule_software_behavior",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-bon-duong-di",
+     "kc_code": "ai_four_path_behavior",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-phan-bo-loi",
+     "kc_code": "error_distribution_over_aggregate",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-hien-thi-theo-tu-tin",
+     "kc_code": "confidence_aware_presentation",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 15
+    },
+    {
+     "ref": "d05-on-yeu-cau-co-nguong",
+     "kc_code": "ai_requirement_outcome_threshold_fallback",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 15
+    },
+    {
+     "ref": "lab:d05-lab-thang-tu-chu:chay-mot-tuan",
+     "kc_code": "autonomy_by_confidence_and_error_cost",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 28
+    },
+    {
+     "ref": "d05-on-tu-chu-chuyen-tien",
+     "kc_code": "autonomy_by_confidence_and_error_cost",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 15
+    },
+    {
+     "ref": "lab:d05-lab-eval-spec:chon-ban-ra-mat",
+     "kc_code": "ai_eval_spec_from_prd",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 15
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 11,
+     "luot": 102,
+     "sai": 26,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d05-on-cot-canvas",
+       "kc_code": "ai_product_canvas",
+       "nguon": "pre_post_post",
+       "sai": 6,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-khong-doi-code",
+       "kc_code": "ai_uncertainty_layers",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-tin-hieu-ngam",
+       "kc_code": "feedback_signal_types",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-don-bay-niem-tin",
+       "kc_code": "trust_calibration_levers",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-chon-nguong",
+       "kc_code": "threshold_by_error_cost",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-cung-cau-hai-dap",
+       "kc_code": "ai_vs_rule_software_behavior",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-nguoi-duyet-cho-co",
+       "kc_code": "human_reviewer_role_design",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-hien-thi-theo-tu-tin",
+       "kc_code": "confidence_aware_presentation",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-phan-bo-loi",
+       "kc_code": "error_distribution_over_aggregate",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-yeu-cau-co-nguong",
+       "kc_code": "ai_requirement_outcome_threshold_fallback",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "lab:d05-lab-thang-tu-chu:chay-mot-tuan",
+       "kc_code": "autonomy_by_confidence_and_error_cost",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 11
+      },
+      {
+       "ref": "d05-on-bon-duong-di",
+       "kc_code": "ai_four_path_behavior",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 7
+      },
+      {
+       "ref": "d05-on-tu-chu-chuyen-tien",
+       "kc_code": "autonomy_by_confidence_and_error_cost",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 7
+      },
+      {
+       "ref": "lab:d05-lab-eval-spec:chon-ban-ra-mat",
+       "kc_code": "ai_eval_spec_from_prd",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 7
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 19,
+     "luot": 121,
+     "sai": 29,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d05-on-cot-canvas",
+       "kc_code": "ai_product_canvas",
+       "nguon": "pre_post_post",
+       "sai": 6,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-nguoi-duyet-cho-co",
+       "kc_code": "human_reviewer_role_design",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-tin-hieu-ngam",
+       "kc_code": "feedback_signal_types",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-bon-duong-di",
+       "kc_code": "ai_four_path_behavior",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-chon-nguong",
+       "kc_code": "threshold_by_error_cost",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-khong-doi-code",
+       "kc_code": "ai_uncertainty_layers",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-cung-cau-hai-dap",
+       "kc_code": "ai_vs_rule_software_behavior",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-don-bay-niem-tin",
+       "kc_code": "trust_calibration_levers",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-phan-bo-loi",
+       "kc_code": "error_distribution_over_aggregate",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 8
+      },
+      {
+       "ref": "lab:d05-lab-thang-tu-chu:chay-mot-tuan",
+       "kc_code": "autonomy_by_confidence_and_error_cost",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 17
+      },
+      {
+       "ref": "d05-on-hien-thi-theo-tu-tin",
+       "kc_code": "confidence_aware_presentation",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-tu-chu-chuyen-tien",
+       "kc_code": "autonomy_by_confidence_and_error_cost",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 8
+      },
+      {
+       "ref": "d05-on-yeu-cau-co-nguong",
+       "kc_code": "ai_requirement_outcome_threshold_fallback",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 8
+      },
+      {
+       "ref": "lab:d05-lab-eval-spec:chon-ban-ra-mat",
+       "kc_code": "ai_eval_spec_from_prd",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 8
+      }
+     ]
+    }
+   }
+  },
+  "Day06": {
+   "hoc_vien": 18,
+   "luot": 114,
+   "sai": 41,
+   "so_cau": 15,
+   "items": [
+    {
+     "ref": "d06-on-them-ban-chep",
+     "kc_code": "more_data_amplifies_stale_copies",
+     "nguon": "pre_post_post",
+     "sai": 6,
+     "n": 8
+    },
+    {
+     "ref": "d06-on-dong-y-do-ngau-nhien",
+     "kc_code": "label_agreement_beyond_raw_percent",
+     "nguon": "pre_post_post",
+     "sai": 6,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-ba-tang",
+     "kc_code": "raw_clean_serve_layers",
+     "nguon": "pre_post_post",
+     "sai": 5,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-thuoc-tinh-ban-dinh-danh",
+     "kc_code": "quasi_identifier_reidentification",
+     "nguon": "pre_post_post",
+     "sai": 5,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-kiem-tren-ca-lo",
+     "kc_code": "batch_rules_beyond_schema",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-truy-vet",
+     "kc_code": "lineage_trace_to_source",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-nac-tim-theo-nghia",
+     "kc_code": "storage_by_query_shape",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-gate-muc-canh-bao",
+     "kc_code": "gate_severity_and_strictness",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-loc-truoc-khi-tim",
+     "kc_code": "hybrid_search_needs_validity_filter",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-loi-khong-bao-loi",
+     "kc_code": "silent_data_failure_cascade",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 8
+    },
+    {
+     "ref": "d06-on-ngay-hieu-luc",
+     "kc_code": "document_identity_and_effective_date",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-recall-theo-loai",
+     "kc_code": "fact_ledger_recall_by_doc_type",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 7
+    },
+    {
+     "ref": "d06-on-trich-rong-khong-loi",
+     "kc_code": "silent_extraction_failures",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 7
+    },
+    {
+     "ref": "lab:d06-lab-ba-ban-chinh-sach:nap-ba-ban",
+     "kc_code": "document_identity_and_effective_date",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 14
+    },
+    {
+     "ref": "lab:d06-lab-tram-gate:mot-tuan-qua-gate",
+     "kc_code": "gate_severity_and_strictness",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 7
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 5,
+     "luot": 60,
+     "sai": 22,
+     "so_cau": 15,
+     "items": [
+      {
+       "ref": "d06-on-dong-y-do-ngau-nhien",
+       "kc_code": "label_agreement_beyond_raw_percent",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-ba-tang",
+       "kc_code": "raw_clean_serve_layers",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-nac-tim-theo-nghia",
+       "kc_code": "storage_by_query_shape",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-kiem-tren-ca-lo",
+       "kc_code": "batch_rules_beyond_schema",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-them-ban-chep",
+       "kc_code": "more_data_amplifies_stale_copies",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-thuoc-tinh-ban-dinh-danh",
+       "kc_code": "quasi_identifier_reidentification",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-truy-vet",
+       "kc_code": "lineage_trace_to_source",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-gate-muc-canh-bao",
+       "kc_code": "gate_severity_and_strictness",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-loc-truoc-khi-tim",
+       "kc_code": "hybrid_search_needs_validity_filter",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-recall-theo-loai",
+       "kc_code": "fact_ledger_recall_by_doc_type",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-trich-rong-khong-loi",
+       "kc_code": "silent_extraction_failures",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-loi-khong-bao-loi",
+       "kc_code": "silent_data_failure_cascade",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-ngay-hieu-luc",
+       "kc_code": "document_identity_and_effective_date",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 4
+      },
+      {
+       "ref": "lab:d06-lab-ba-ban-chinh-sach:nap-ba-ban",
+       "kc_code": "document_identity_and_effective_date",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 4
+      },
+      {
+       "ref": "lab:d06-lab-tram-gate:mot-tuan-qua-gate",
+       "kc_code": "gate_severity_and_strictness",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 4
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 13,
+     "luot": 54,
+     "sai": 19,
+     "so_cau": 15,
+     "items": [
+      {
+       "ref": "d06-on-them-ban-chep",
+       "kc_code": "more_data_amplifies_stale_copies",
+       "nguon": "pre_post_post",
+       "sai": 4,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-thuoc-tinh-ban-dinh-danh",
+       "kc_code": "quasi_identifier_reidentification",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-ba-tang",
+       "kc_code": "raw_clean_serve_layers",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-dong-y-do-ngau-nhien",
+       "kc_code": "label_agreement_beyond_raw_percent",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-kiem-tren-ca-lo",
+       "kc_code": "batch_rules_beyond_schema",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-truy-vet",
+       "kc_code": "lineage_trace_to_source",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-loi-khong-bao-loi",
+       "kc_code": "silent_data_failure_cascade",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 4
+      },
+      {
+       "ref": "d06-on-gate-muc-canh-bao",
+       "kc_code": "gate_severity_and_strictness",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-loc-truoc-khi-tim",
+       "kc_code": "hybrid_search_needs_validity_filter",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-ngay-hieu-luc",
+       "kc_code": "document_identity_and_effective_date",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "lab:d06-lab-ba-ban-chinh-sach:nap-ba-ban",
+       "kc_code": "document_identity_and_effective_date",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 10
+      },
+      {
+       "ref": "d06-on-nac-tim-theo-nghia",
+       "kc_code": "storage_by_query_shape",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-recall-theo-loai",
+       "kc_code": "fact_ledger_recall_by_doc_type",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d06-on-trich-rong-khong-loi",
+       "kc_code": "silent_extraction_failures",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "lab:d06-lab-tram-gate:mot-tuan-qua-gate",
+       "kc_code": "gate_severity_and_strictness",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 3
+      }
+     ]
+    }
+   }
+  },
+  "Day07": {
+   "hoc_vien": 13,
+   "luot": 137,
+   "sai": 26,
+   "so_cau": 14,
+   "items": [
+    {
+     "ref": "d07-on-mo-ta-tool",
+     "kc_code": "tool_definition_context_cost",
+     "nguon": "pre_post_post",
+     "sai": 6,
+     "n": 10
+    },
+    {
+     "ref": "d07-on-skill-ba-muc",
+     "kc_code": "skill_progressive_disclosure",
+     "nguon": "pre_post_post",
+     "sai": 5,
+     "n": 10
+    },
+    {
+     "ref": "d07-on-recall-chon-k",
+     "kc_code": "recall_at_k_measurement",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 10
+    },
+    {
+     "ref": "d07-on-sua-memory",
+     "kc_code": "memory_supersession_policy",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 10
+    },
+    {
+     "ref": "d07-on-doan-thieu-y",
+     "kc_code": "chunk_size_tradeoff",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 11
+    },
+    {
+     "ref": "d07-on-ngoai-cua-so",
+     "kc_code": "context_window_contents",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 11
+    },
+    {
+     "ref": "d07-on-chia-ngan-sach",
+     "kc_code": "context_budget_allocation",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 11
+    },
+    {
+     "ref": "d07-on-doc-log-truoc",
+     "kc_code": "rag_failure_diagnosis_from_log",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 10
+    },
+    {
+     "ref": "d07-on-du-lieu-khong-phai-lenh",
+     "kc_code": "context_packaging_zones",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 10
+    },
+    {
+     "ref": "d07-on-phien-dai",
+     "kc_code": "long_session_context_management",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 10
+    },
+    {
+     "ref": "d07-on-them-ngu-canh",
+     "kc_code": "chunk_context_before_indexing",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 10
+    },
+    {
+     "ref": "d07-on-thu-tu-tim",
+     "kc_code": "retrieval_pipeline_order",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 10
+    },
+    {
+     "ref": "lab:d07-lab-hai-doan-giong-nhau:lap-chi-muc",
+     "kc_code": "chunk_context_before_indexing",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 9
+    },
+    {
+     "ref": "lab:d07-lab-ngan-sach-context:mot-ca-20-cau",
+     "kc_code": "context_budget_allocation",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 5
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 5,
+     "luot": 44,
+     "sai": 8,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d07-on-recall-chon-k",
+       "kc_code": "recall_at_k_measurement",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-skill-ba-muc",
+       "kc_code": "skill_progressive_disclosure",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-doan-thieu-y",
+       "kc_code": "chunk_size_tradeoff",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-mo-ta-tool",
+       "kc_code": "tool_definition_context_cost",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-ngoai-cua-so",
+       "kc_code": "context_window_contents",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-sua-memory",
+       "kc_code": "memory_supersession_policy",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "lab:d07-lab-hai-doan-giong-nhau:lap-chi-muc",
+       "kc_code": "chunk_context_before_indexing",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 4
+      },
+      {
+       "ref": "lab:d07-lab-ngan-sach-context:mot-ca-20-cau",
+       "kc_code": "context_budget_allocation",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 4
+      },
+      {
+       "ref": "d07-on-chia-ngan-sach",
+       "kc_code": "context_budget_allocation",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-doc-log-truoc",
+       "kc_code": "rag_failure_diagnosis_from_log",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-du-lieu-khong-phai-lenh",
+       "kc_code": "context_packaging_zones",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-phien-dai",
+       "kc_code": "long_session_context_management",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-them-ngu-canh",
+       "kc_code": "chunk_context_before_indexing",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d07-on-thu-tu-tim",
+       "kc_code": "retrieval_pipeline_order",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 8,
+     "luot": 93,
+     "sai": 18,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d07-on-mo-ta-tool",
+       "kc_code": "tool_definition_context_cost",
+       "nguon": "pre_post_post",
+       "sai": 5,
+       "n": 7
+      },
+      {
+       "ref": "d07-on-skill-ba-muc",
+       "kc_code": "skill_progressive_disclosure",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 7
+      },
+      {
+       "ref": "d07-on-sua-memory",
+       "kc_code": "memory_supersession_policy",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 7
+      },
+      {
+       "ref": "d07-on-chia-ngan-sach",
+       "kc_code": "context_budget_allocation",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 8
+      },
+      {
+       "ref": "d07-on-doan-thieu-y",
+       "kc_code": "chunk_size_tradeoff",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 8
+      },
+      {
+       "ref": "d07-on-ngoai-cua-so",
+       "kc_code": "context_window_contents",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 8
+      },
+      {
+       "ref": "d07-on-doc-log-truoc",
+       "kc_code": "rag_failure_diagnosis_from_log",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "d07-on-du-lieu-khong-phai-lenh",
+       "kc_code": "context_packaging_zones",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "d07-on-phien-dai",
+       "kc_code": "long_session_context_management",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "d07-on-recall-chon-k",
+       "kc_code": "recall_at_k_measurement",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "d07-on-them-ngu-canh",
+       "kc_code": "chunk_context_before_indexing",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "d07-on-thu-tu-tim",
+       "kc_code": "retrieval_pipeline_order",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 7
+      },
+      {
+       "ref": "lab:d07-lab-hai-doan-giong-nhau:lap-chi-muc",
+       "kc_code": "chunk_context_before_indexing",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 5
+      },
+      {
+       "ref": "lab:d07-lab-ngan-sach-context:mot-ca-20-cau",
+       "kc_code": "context_budget_allocation",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 1
+      }
+     ]
+    }
+   }
+  },
+  "Day08": {
+   "hoc_vien": 23,
+   "luot": 166,
+   "sai": 20,
+   "so_cau": 14,
+   "items": [
+    {
+     "ref": "d08-on-chi-phi-token",
+     "kc_code": "multi_agent_token_cost",
+     "nguon": "pre_post_post",
+     "sai": 4,
+     "n": 10
+    },
+    {
+     "ref": "d08-on-ai-quyet-dinh",
+     "kc_code": "workflow_vs_agent_control",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 14
+    },
+    {
+     "ref": "d08-on-chon-khuon",
+     "kc_code": "workflow_pattern_selection",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 12
+    },
+    {
+     "ref": "d08-on-dat-cong-kiem",
+     "kc_code": "gate_before_side_effect",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 12
+    },
+    {
+     "ref": "d08-on-ghep-cach-to-chuc",
+     "kc_code": "agent_shape_selection",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 12
+    },
+    {
+     "ref": "d08-on-thu-lai-co-khoa",
+     "kc_code": "crash_safe_side_effects",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 10
+    },
+    {
+     "ref": "d08-on-bat-dau-don-gian",
+     "kc_code": "simplest_solution_first",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 13
+    },
+    {
+     "ref": "d08-on-dau-hieu-khong-chia",
+     "kc_code": "multi_agent_fit_signals",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 12
+    },
+    {
+     "ref": "d08-on-quyet-dinh-ngam",
+     "kc_code": "implicit_decisions_shared_context",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 11
+    },
+    {
+     "ref": "d08-on-so-do-hai-chieu",
+     "kc_code": "multi_agent_task_type_evidence",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 10
+    },
+    {
+     "ref": "lab:d08-lab-bon-shape:ghep-bon-cach",
+     "kc_code": "agent_shape_selection",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 19
+    },
+    {
+     "ref": "d08-on-khuon-dau-ra",
+     "kc_code": "task_handoff_contract",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 11
+    },
+    {
+     "ref": "d08-on-diem-luu-chay-lai",
+     "kc_code": "checkpoint_resume_semantics",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 10
+    },
+    {
+     "ref": "lab:d08-lab-crash-test:ba-lan-thu",
+     "kc_code": "crash_safe_side_effects",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 10
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 10,
+     "luot": 53,
+     "sai": 11,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d08-on-ai-quyet-dinh",
+       "kc_code": "workflow_vs_agent_control",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 5
+      },
+      {
+       "ref": "d08-on-chi-phi-token",
+       "kc_code": "multi_agent_token_cost",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d08-on-chon-khuon",
+       "kc_code": "workflow_pattern_selection",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d08-on-bat-dau-don-gian",
+       "kc_code": "simplest_solution_first",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 4
+      },
+      {
+       "ref": "d08-on-dat-cong-kiem",
+       "kc_code": "gate_before_side_effect",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d08-on-ghep-cach-to-chuc",
+       "kc_code": "agent_shape_selection",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d08-on-quyet-dinh-ngam",
+       "kc_code": "implicit_decisions_shared_context",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d08-on-thu-lai-co-khoa",
+       "kc_code": "crash_safe_side_effects",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "lab:d08-lab-bon-shape:ghep-bon-cach",
+       "kc_code": "agent_shape_selection",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 9
+      },
+      {
+       "ref": "lab:d08-lab-crash-test:ba-lan-thu",
+       "kc_code": "crash_safe_side_effects",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 5
+      },
+      {
+       "ref": "d08-on-dau-hieu-khong-chia",
+       "kc_code": "multi_agent_fit_signals",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d08-on-diem-luu-chay-lai",
+       "kc_code": "checkpoint_resume_semantics",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d08-on-khuon-dau-ra",
+       "kc_code": "task_handoff_contract",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d08-on-so-do-hai-chieu",
+       "kc_code": "multi_agent_task_type_evidence",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 13,
+     "luot": 113,
+     "sai": 9,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d08-on-chi-phi-token",
+       "kc_code": "multi_agent_token_cost",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 7
+      },
+      {
+       "ref": "d08-on-ai-quyet-dinh",
+       "kc_code": "workflow_vs_agent_control",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d08-on-chon-khuon",
+       "kc_code": "workflow_pattern_selection",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d08-on-dat-cong-kiem",
+       "kc_code": "gate_before_side_effect",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d08-on-dau-hieu-khong-chia",
+       "kc_code": "multi_agent_fit_signals",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d08-on-ghep-cach-to-chuc",
+       "kc_code": "agent_shape_selection",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 9
+      },
+      {
+       "ref": "d08-on-so-do-hai-chieu",
+       "kc_code": "multi_agent_task_type_evidence",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "d08-on-thu-lai-co-khoa",
+       "kc_code": "crash_safe_side_effects",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 7
+      },
+      {
+       "ref": "lab:d08-lab-bon-shape:ghep-bon-cach",
+       "kc_code": "agent_shape_selection",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 10
+      },
+      {
+       "ref": "d08-on-bat-dau-don-gian",
+       "kc_code": "simplest_solution_first",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 9
+      },
+      {
+       "ref": "d08-on-khuon-dau-ra",
+       "kc_code": "task_handoff_contract",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 8
+      },
+      {
+       "ref": "d08-on-quyet-dinh-ngam",
+       "kc_code": "implicit_decisions_shared_context",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 8
+      },
+      {
+       "ref": "d08-on-diem-luu-chay-lai",
+       "kc_code": "checkpoint_resume_semantics",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 7
+      },
+      {
+       "ref": "lab:d08-lab-crash-test:ba-lan-thu",
+       "kc_code": "crash_safe_side_effects",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 5
+      }
+     ]
+    }
+   }
+  },
+  "Day09": {
+   "hoc_vien": 7,
+   "luot": 44,
+   "sai": 9,
+   "so_cau": 14,
+   "items": [
+    {
+     "ref": "d09-on-khoang-tin-cay",
+     "kc_code": "paired_bootstrap_interpretation",
+     "nguon": "pre_post_post",
+     "sai": 3,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-dung-ca-k-lan",
+     "kc_code": "pass_at_k_vs_pass_hat_k",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-cham-state-cuoi",
+     "kc_code": "final_state_grading",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-cong-ci",
+     "kc_code": "ci_eval_gate",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-kiem-hanh-vi",
+     "kc_code": "behavioral_assertion_over_string",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-precision-recall",
+     "kc_code": "llm_judge_calibration",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 3
+    },
+    {
+     "ref": "lab:d09-lab-soi-giam-khao:giao-grader",
+     "kc_code": "llm_judge_calibration",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 5
+    },
+    {
+     "ref": "d09-on-an-toan-khong-bu",
+     "kc_code": "safety_vs_capability_metrics",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-ba-cau-hoi",
+     "kc_code": "eval_number_evidence_checks",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-chon-bo-cham",
+     "kc_code": "grader_type_selection",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-dung-bang-kieu-loi",
+     "kc_code": "failure_taxonomy_process",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-ghi-loi-dau-tien",
+     "kc_code": "failure_note_first_error",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d09-on-test-bo-cham",
+     "kc_code": "grader_needs_testing",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "lab:d09-lab-cong-ci:bon-pr",
+     "kc_code": "ci_eval_gate",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 3
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 3,
+     "luot": 3,
+     "sai": 0,
+     "so_cau": 2,
+     "items": [
+      {
+       "ref": "lab:d09-lab-soi-giam-khao:giao-grader",
+       "kc_code": "llm_judge_calibration",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "lab:d09-lab-cong-ci:bon-pr",
+       "kc_code": "ci_eval_gate",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 1
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 4,
+     "luot": 41,
+     "sai": 9,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d09-on-khoang-tin-cay",
+       "kc_code": "paired_bootstrap_interpretation",
+       "nguon": "pre_post_post",
+       "sai": 3,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-dung-ca-k-lan",
+       "kc_code": "pass_at_k_vs_pass_hat_k",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-cham-state-cuoi",
+       "kc_code": "final_state_grading",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-cong-ci",
+       "kc_code": "ci_eval_gate",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-kiem-hanh-vi",
+       "kc_code": "behavioral_assertion_over_string",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-precision-recall",
+       "kc_code": "llm_judge_calibration",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-an-toan-khong-bu",
+       "kc_code": "safety_vs_capability_metrics",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-ba-cau-hoi",
+       "kc_code": "eval_number_evidence_checks",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-chon-bo-cham",
+       "kc_code": "grader_type_selection",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-dung-bang-kieu-loi",
+       "kc_code": "failure_taxonomy_process",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-ghi-loi-dau-tien",
+       "kc_code": "failure_note_first_error",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d09-on-test-bo-cham",
+       "kc_code": "grader_needs_testing",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "lab:d09-lab-soi-giam-khao:giao-grader",
+       "kc_code": "llm_judge_calibration",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "lab:d09-lab-cong-ci:bon-pr",
+       "kc_code": "ci_eval_gate",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 2
+      }
+     ]
+    }
+   }
+  },
+  "Day10": {
+   "hoc_vien": 5,
+   "luot": 53,
+   "sai": 5,
+   "so_cau": 14,
+   "items": [
+    {
+     "ref": "d10-on-dieu-kien-dung",
+     "kc_code": "gap_to_gate_condition",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-doi-thuoc-do",
+     "kc_code": "criteria_signed_before_measuring",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-hai-gio-sang",
+     "kc_code": "pilot_ops_readiness",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-quyet-dinh-quy-tac",
+     "kc_code": "gate_decision_evidence",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-thieu-thanh-phan",
+     "kc_code": "gate_components",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-bao-cao",
+     "kc_code": "go_no_go_report",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-chi-phi-du",
+     "kc_code": "full_cost_accounting",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-chon-tro-ly",
+     "kc_code": "quality_beyond_accuracy",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-email-doc",
+     "kc_code": "red_team_prompt_injection",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-khoang-tin-cay",
+     "kc_code": "confidence_interval_threshold",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-quyen-tool",
+     "kc_code": "tool_write_permission",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d10-on-thu-chua-du",
+     "kc_code": "demo_vs_production_gaps",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "lab:d10-lab-buoc-danh-gia:quyet-dinh",
+     "kc_code": "gate_decision_evidence",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "lab:d10-lab-van-hanh-pilot:bon-tuan",
+     "kc_code": "pilot_ops_readiness",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 2
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 1,
+     "luot": 12,
+     "sai": 4,
+     "so_cau": 12,
+     "items": [
+      {
+       "ref": "d10-on-dieu-kien-dung",
+       "kc_code": "gap_to_gate_condition",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-doi-thuoc-do",
+       "kc_code": "criteria_signed_before_measuring",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-hai-gio-sang",
+       "kc_code": "pilot_ops_readiness",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-thieu-thanh-phan",
+       "kc_code": "gate_components",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-bao-cao",
+       "kc_code": "go_no_go_report",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-chi-phi-du",
+       "kc_code": "full_cost_accounting",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-chon-tro-ly",
+       "kc_code": "quality_beyond_accuracy",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-email-doc",
+       "kc_code": "red_team_prompt_injection",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-khoang-tin-cay",
+       "kc_code": "confidence_interval_threshold",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-quyen-tool",
+       "kc_code": "tool_write_permission",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-quyet-dinh-quy-tac",
+       "kc_code": "gate_decision_evidence",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d10-on-thu-chua-du",
+       "kc_code": "demo_vs_production_gaps",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 4,
+     "luot": 41,
+     "sai": 1,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d10-on-quyet-dinh-quy-tac",
+       "kc_code": "gate_decision_evidence",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-bao-cao",
+       "kc_code": "go_no_go_report",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-chi-phi-du",
+       "kc_code": "full_cost_accounting",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-chon-tro-ly",
+       "kc_code": "quality_beyond_accuracy",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-dieu-kien-dung",
+       "kc_code": "gap_to_gate_condition",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-doi-thuoc-do",
+       "kc_code": "criteria_signed_before_measuring",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-email-doc",
+       "kc_code": "red_team_prompt_injection",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-hai-gio-sang",
+       "kc_code": "pilot_ops_readiness",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-khoang-tin-cay",
+       "kc_code": "confidence_interval_threshold",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-quyen-tool",
+       "kc_code": "tool_write_permission",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-thieu-thanh-phan",
+       "kc_code": "gate_components",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d10-on-thu-chua-du",
+       "kc_code": "demo_vs_production_gaps",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "lab:d10-lab-buoc-danh-gia:quyet-dinh",
+       "kc_code": "gate_decision_evidence",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "lab:d10-lab-van-hanh-pilot:bon-tuan",
+       "kc_code": "pilot_ops_readiness",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 2
+      }
+     ]
+    }
+   }
+  },
+  "Day11": {
+   "hoc_vien": 6,
+   "luot": 57,
+   "sai": 11,
+   "so_cau": 14,
+   "items": [
+    {
+     "ref": "d11-on-ba-con-so",
+     "kc_code": "asr_utility_approval_metrics",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-bang-chung",
+     "kc_code": "falsifiable_control_evidence",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-dong-nghia-vu",
+     "kc_code": "obligation_control_evidence",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-nhan-gia-tri",
+     "kc_code": "capability_tags_data_flow",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-chay-tiep",
+     "kc_code": "idempotent_resume_after_approval",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-cong-don-giu-cho",
+     "kc_code": "deterministic_decision_procedure",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-man-duyet",
+     "kc_code": "approval_screen_from_exact_action",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 4
+    },
+    {
+     "ref": "lab:d11-lab-bo-ba-nguy-hiem:go-mot-chan",
+     "kc_code": "lethal_trifecta",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 6
+    },
+    {
+     "ref": "d11-on-bo-loc-99",
+     "kc_code": "deterministic_security_boundary",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-duong-ra",
+     "kc_code": "exfiltration_channels",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-duong-vao",
+     "kc_code": "untrusted_input_channels",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-thu-hep-mot-chan",
+     "kc_code": "lethal_trifecta",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "d11-on-vung-thiet-hai",
+     "kc_code": "blast_radius_of_agent_actions",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 4
+    },
+    {
+     "ref": "lab:d11-lab-ham-quyet-dinh:ba-con-so",
+     "kc_code": "deterministic_decision_procedure",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 3
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 1,
+     "luot": 13,
+     "sai": 5,
+     "so_cau": 13,
+     "items": [
+      {
+       "ref": "d11-on-ba-con-so",
+       "kc_code": "asr_utility_approval_metrics",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-bang-chung",
+       "kc_code": "falsifiable_control_evidence",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-chay-tiep",
+       "kc_code": "idempotent_resume_after_approval",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-cong-don-giu-cho",
+       "kc_code": "deterministic_decision_procedure",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-dong-nghia-vu",
+       "kc_code": "obligation_control_evidence",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-bo-loc-99",
+       "kc_code": "deterministic_security_boundary",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-duong-ra",
+       "kc_code": "exfiltration_channels",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-duong-vao",
+       "kc_code": "untrusted_input_channels",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-man-duyet",
+       "kc_code": "approval_screen_from_exact_action",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-nhan-gia-tri",
+       "kc_code": "capability_tags_data_flow",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-thu-hep-mot-chan",
+       "kc_code": "lethal_trifecta",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d11-on-vung-thiet-hai",
+       "kc_code": "blast_radius_of_agent_actions",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "lab:d11-lab-bo-ba-nguy-hiem:go-mot-chan",
+       "kc_code": "lethal_trifecta",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 1
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 5,
+     "luot": 44,
+     "sai": 6,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d11-on-nhan-gia-tri",
+       "kc_code": "capability_tags_data_flow",
+       "nguon": "pre_post_post",
+       "sai": 2,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-ba-con-so",
+       "kc_code": "asr_utility_approval_metrics",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-bang-chung",
+       "kc_code": "falsifiable_control_evidence",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-dong-nghia-vu",
+       "kc_code": "obligation_control_evidence",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-man-duyet",
+       "kc_code": "approval_screen_from_exact_action",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 3
+      },
+      {
+       "ref": "lab:d11-lab-bo-ba-nguy-hiem:go-mot-chan",
+       "kc_code": "lethal_trifecta",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 5
+      },
+      {
+       "ref": "d11-on-bo-loc-99",
+       "kc_code": "deterministic_security_boundary",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-chay-tiep",
+       "kc_code": "idempotent_resume_after_approval",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-cong-don-giu-cho",
+       "kc_code": "deterministic_decision_procedure",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-duong-ra",
+       "kc_code": "exfiltration_channels",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-duong-vao",
+       "kc_code": "untrusted_input_channels",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-thu-hep-mot-chan",
+       "kc_code": "lethal_trifecta",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "d11-on-vung-thiet-hai",
+       "kc_code": "blast_radius_of_agent_actions",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 3
+      },
+      {
+       "ref": "lab:d11-lab-ham-quyet-dinh:ba-con-so",
+       "kc_code": "deterministic_decision_procedure",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 3
+      }
+     ]
+    }
+   }
+  },
+  "Day12": {
+   "hoc_vien": 3,
+   "luot": 38,
+   "sai": 6,
+   "so_cau": 14,
+   "items": [
+    {
+     "ref": "d12-on-agents-md",
+     "kc_code": "instructions_vs_enforcement",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-con-so-nang-suat",
+     "kc_code": "reading_productivity_claims",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-harness",
+     "kc_code": "harness_around_model",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-ma-thoat",
+     "kc_code": "hook_exit_code_fail_closed",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-ba-chan",
+     "kc_code": "coding_agent_threat_model",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-cho-nghen",
+     "kc_code": "ai_coding_bottleneck_shift",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-mutation",
+     "kc_code": "mutation_score_vs_coverage",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-ngoai-spec",
+     "kc_code": "software_factory_ci_decides",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-nhieu-agent",
+     "kc_code": "parallel_agents_review_bottleneck",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-trong-tai",
+     "kc_code": "agent_tests_need_independent_oracle",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-truy-vet",
+     "kc_code": "requirement_traceability",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d12-on-yeu-cau-kiem-duoc",
+     "kc_code": "spec_as_contract",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "lab:d12-lab-ai-cham-bai:chin-mutant",
+     "kc_code": "mutation_score_vs_coverage",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 1
+    },
+    {
+     "ref": "lab:d12-lab-loi-dan-o-khoa:sau-quy-tac",
+     "kc_code": "instructions_vs_enforcement",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 1
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 1,
+     "luot": 12,
+     "sai": 4,
+     "so_cau": 12,
+     "items": [
+      {
+       "ref": "d12-on-agents-md",
+       "kc_code": "instructions_vs_enforcement",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-con-so-nang-suat",
+       "kc_code": "reading_productivity_claims",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-harness",
+       "kc_code": "harness_around_model",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-ma-thoat",
+       "kc_code": "hook_exit_code_fail_closed",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-ba-chan",
+       "kc_code": "coding_agent_threat_model",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-cho-nghen",
+       "kc_code": "ai_coding_bottleneck_shift",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-mutation",
+       "kc_code": "mutation_score_vs_coverage",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-ngoai-spec",
+       "kc_code": "software_factory_ci_decides",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-nhieu-agent",
+       "kc_code": "parallel_agents_review_bottleneck",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-trong-tai",
+       "kc_code": "agent_tests_need_independent_oracle",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-truy-vet",
+       "kc_code": "requirement_traceability",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d12-on-yeu-cau-kiem-duoc",
+       "kc_code": "spec_as_contract",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 2,
+     "luot": 26,
+     "sai": 2,
+     "so_cau": 14,
+     "items": [
+      {
+       "ref": "d12-on-agents-md",
+       "kc_code": "instructions_vs_enforcement",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-con-so-nang-suat",
+       "kc_code": "reading_productivity_claims",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-ba-chan",
+       "kc_code": "coding_agent_threat_model",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-cho-nghen",
+       "kc_code": "ai_coding_bottleneck_shift",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-harness",
+       "kc_code": "harness_around_model",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-ma-thoat",
+       "kc_code": "hook_exit_code_fail_closed",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-mutation",
+       "kc_code": "mutation_score_vs_coverage",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-ngoai-spec",
+       "kc_code": "software_factory_ci_decides",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-nhieu-agent",
+       "kc_code": "parallel_agents_review_bottleneck",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-trong-tai",
+       "kc_code": "agent_tests_need_independent_oracle",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-truy-vet",
+       "kc_code": "requirement_traceability",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d12-on-yeu-cau-kiem-duoc",
+       "kc_code": "spec_as_contract",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "lab:d12-lab-ai-cham-bai:chin-mutant",
+       "kc_code": "mutation_score_vs_coverage",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "lab:d12-lab-loi-dan-o-khoa:sau-quy-tac",
+       "kc_code": "instructions_vs_enforcement",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 1
+      }
+     ]
+    }
+   }
+  },
+  "Day13": {
+   "hoc_vien": 6,
+   "luot": 29,
+   "sai": 12,
+   "so_cau": 18,
+   "items": [
+    {
+     "ref": "d13-on-chi-phi-viec-xong",
+     "kc_code": "cost_per_successful_task",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 2
+    },
+    {
+     "ref": "d13-on-event-schema",
+     "kc_code": "event_schema_before_metrics",
+     "nguon": "pre_post_post",
+     "sai": 2,
+     "n": 2
+    },
+    {
+     "ref": "d13-on-adoption-outcome",
+     "kc_code": "adoption_vs_outcome_metrics",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 2
+    },
+    {
+     "ref": "d13-on-bang-do-nhay",
+     "kc_code": "cost_lever_sensitivity",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 2
+    },
+    {
+     "ref": "d13-on-chay-lai-gioi-han",
+     "kc_code": "bounded_retry_cost",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 2
+    },
+    {
+     "ref": "day13-launch-economics:m01:s008",
+     "kc_code": "bounded_retry_cost",
+     "nguon": "video_quiz",
+     "sai": 1,
+     "n": 2
+    },
+    {
+     "ref": "d13-on-co-mau-cum",
+     "kc_code": "cluster_design_effect",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 1
+    },
+    {
+     "ref": "d13-on-dong-kinh-te",
+     "kc_code": "economic_risk_register_rows",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 1
+    },
+    {
+     "ref": "d13-on-go-co-dieu-kien",
+     "kc_code": "launch_decision_go_conditions",
+     "nguon": "pre_post_post",
+     "sai": 1,
+     "n": 1
+    },
+    {
+     "ref": "day13-launch-economics:m03:s024",
+     "kc_code": "adoption_vs_outcome_metrics",
+     "nguon": "video_quiz",
+     "sai": 1,
+     "n": 1
+    },
+    {
+     "ref": "lab:d13-lab-hoa-don-ticket:hoa-don",
+     "kc_code": "cost_lever_sensitivity",
+     "nguon": "thuc_hanh",
+     "sai": 0,
+     "n": 3
+    },
+    {
+     "ref": "d13-on-gia-tri-so-voi-moc",
+     "kc_code": "value_case_baseline_pricing",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 2
+    },
+    {
+     "ref": "d13-on-loai-loi",
+     "kc_code": "pair_error_taxonomy",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 2
+    },
+    {
+     "ref": "day13-launch-economics:m02:s016",
+     "kc_code": "value_case_baseline_pricing",
+     "nguon": "video_quiz",
+     "sai": 0,
+     "n": 2
+    },
+    {
+     "ref": "d13-on-pilot-doi-chung",
+     "kc_code": "pilot_with_control_group",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 1
+    },
+    {
+     "ref": "d13-on-that-bai-em",
+     "kc_code": "graceful_failure_recovery",
+     "nguon": "pre_post_post",
+     "sai": 0,
+     "n": 1
+    },
+    {
+     "ref": "day13-launch-economics:m04:s031",
+     "kc_code": "pair_error_taxonomy",
+     "nguon": "video_quiz",
+     "sai": 0,
+     "n": 1
+    },
+    {
+     "ref": "day13-launch-economics:m05:s040",
+     "kc_code": "cluster_design_effect",
+     "nguon": "video_quiz",
+     "sai": 0,
+     "n": 1
+    }
+   ],
+   "by_lop": {
+    "H201": {
+     "hoc_vien": 2,
+     "luot": 8,
+     "sai": 5,
+     "so_cau": 8,
+     "items": [
+      {
+       "ref": "d13-on-adoption-outcome",
+       "kc_code": "adoption_vs_outcome_metrics",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-bang-do-nhay",
+       "kc_code": "cost_lever_sensitivity",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-chay-lai-gioi-han",
+       "kc_code": "bounded_retry_cost",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-chi-phi-viec-xong",
+       "kc_code": "cost_per_successful_task",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-event-schema",
+       "kc_code": "event_schema_before_metrics",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-gia-tri-so-voi-moc",
+       "kc_code": "value_case_baseline_pricing",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-loai-loi",
+       "kc_code": "pair_error_taxonomy",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "lab:d13-lab-hoa-don-ticket:hoa-don",
+       "kc_code": "cost_lever_sensitivity",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 1
+      }
+     ]
+    },
+    "H202": {
+     "hoc_vien": 4,
+     "luot": 21,
+     "sai": 7,
+     "so_cau": 18,
+     "items": [
+      {
+       "ref": "day13-launch-economics:m01:s008",
+       "kc_code": "bounded_retry_cost",
+       "nguon": "video_quiz",
+       "sai": 1,
+       "n": 2
+      },
+      {
+       "ref": "d13-on-chi-phi-viec-xong",
+       "kc_code": "cost_per_successful_task",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-co-mau-cum",
+       "kc_code": "cluster_design_effect",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-dong-kinh-te",
+       "kc_code": "economic_risk_register_rows",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-event-schema",
+       "kc_code": "event_schema_before_metrics",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-go-co-dieu-kien",
+       "kc_code": "launch_decision_go_conditions",
+       "nguon": "pre_post_post",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "day13-launch-economics:m03:s024",
+       "kc_code": "adoption_vs_outcome_metrics",
+       "nguon": "video_quiz",
+       "sai": 1,
+       "n": 1
+      },
+      {
+       "ref": "day13-launch-economics:m02:s016",
+       "kc_code": "value_case_baseline_pricing",
+       "nguon": "video_quiz",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "lab:d13-lab-hoa-don-ticket:hoa-don",
+       "kc_code": "cost_lever_sensitivity",
+       "nguon": "thuc_hanh",
+       "sai": 0,
+       "n": 2
+      },
+      {
+       "ref": "d13-on-adoption-outcome",
+       "kc_code": "adoption_vs_outcome_metrics",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-bang-do-nhay",
+       "kc_code": "cost_lever_sensitivity",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-chay-lai-gioi-han",
+       "kc_code": "bounded_retry_cost",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-gia-tri-so-voi-moc",
+       "kc_code": "value_case_baseline_pricing",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-loai-loi",
+       "kc_code": "pair_error_taxonomy",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-pilot-doi-chung",
+       "kc_code": "pilot_with_control_group",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "d13-on-that-bai-em",
+       "kc_code": "graceful_failure_recovery",
+       "nguon": "pre_post_post",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "day13-launch-economics:m04:s031",
+       "kc_code": "pair_error_taxonomy",
+       "nguon": "video_quiz",
+       "sai": 0,
+       "n": 1
+      },
+      {
+       "ref": "day13-launch-economics:m05:s040",
+       "kc_code": "cluster_design_effect",
+       "nguon": "video_quiz",
+       "sai": 0,
+       "n": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

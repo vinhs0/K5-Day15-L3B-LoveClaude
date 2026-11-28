@@ -16,31 +16,31 @@
 | Nhãn | thật |
 | Giới hạn | **Không có cột lớp**, nên không lọc được theo lớp. **Không có nội dung câu hỏi / đáp án**, chỉ có mã `ref`. Day09–Day13 mọi câu có N < 10, nên các Day này rơi vào `mau_nho`. Chỉ 123/436 học viên có hoạt động có câu chấm, nên mẫu thiên về người có làm bài |
 
-## Dataset 2 · Bản tổng hợp câu sai theo Day (`data/wrong_answers_summary.json`) — **chưa dựng**
+## Dataset 2 · Bản tổng hợp câu sai theo Day (`data/wrong_answers_summary.json`)
 
 | | |
 |---|---|
 | Dùng để làm gì | Nguồn duy nhất cho công cụ `get_wrong_answers(day, lop=None)`, `list_classes(day)`, `list_days()` (`spec.md` §4) |
 | Từ đâu | Sinh bằng script từ Dataset 1 (+ Dataset 3 nếu lọc lớp). Người phụ trách: Hùng *(theo phân công trong nhóm)* |
-| Xử lý những bước gì | Như Dataset 1, rồi ghi ra JSON theo Day (và theo lớp nếu có Dataset 3): `ref` · `kc_code` · `module_code` · `nguon` · `sai` · `N` · `%`, kèm cờ `du_mau` / `mau_nho` (N < 10) / `khong_co_du_lieu`. **Không có cột `hv`, không có mã `L0xxx`** |
-| Số dòng / số đoạn | __ *(điền khi dựng xong)* |
-| Phiên bản / ngày lấy | __ |
+| Xử lý những bước gì | Như Dataset 1, rồi ghi ra JSON theo Day và theo lớp (Dataset 3): mỗi câu có `ref` · `kc_code` (giá trị hay gặp nhất; bằng `module_code` thì để null) · `nguon` · `sai` · `n`. `pct` và cờ `mau_nho` (N < 10) / `khong_co_du_lieu` / `khong_co_lop` do `codebase/tools.py` tính khi đọc. **Không có cột `hv`, không có mã `L0xxx`**: script tự dừng, không ghi file nếu thấy. Script: `python data/build_summary.py` |
+| Số dòng / số đoạn | 13 Day · 197 cặp (Day, `ref`) · 2.478 lượt lần đầu có chấm · 424 lượt sai (khớp `teacher_wrong_answers.py`) |
+| Phiên bản / ngày lấy | Dựng 28/11/2026 từ bản Dataset 1 ở trên |
 | Nhãn | thật (số tổng hợp từ data BTC). Phần chia theo lớp, nếu có, là `synthetic` (xem Dataset 3) |
 | Giới hạn | Kế thừa mọi giới hạn của Dataset 1 |
 
-## Dataset 3 · Bảng gán học viên → lớp (`hv → lop`) — **chưa dựng, `synthetic`**
+## Dataset 3 · Bảng gán học viên → lớp (`hv → lop`) — **`synthetic`**
 
 | | |
 |---|---|
 | Dùng để làm gì | Chỉ để chạy thử nhánh "có lớp" của §4 (câu thử B01, B05, B10). **Không** dùng làm bằng chứng |
 | Từ đâu | Nhóm tự sinh, vì data BTC không gắn học viên với lớp. Lớp L3A / L3B ở `data/training-ops/` là data giả của khoá khác, không nối được với `hv` |
-| Xử lý những bước gì | Gán ngẫu nhiên mỗi `hv` vào một lớp, seed = 42 *(kế hoạch nhóm)*. Script: __ |
-| Số dòng / số đoạn | __ |
-| Phiên bản / ngày lấy | __ |
-| Nhãn | `synthetic` |
+| Xử lý những bước gì | Xếp các mã `hv` có trong `answers.csv` theo thứ tự, xáo với seed = 42, chia lần lượt vào H201 / H202. Bảng gán **chỉ nằm trong bộ nhớ** lúc chạy, không ghi ra file; chỉ số đã gộp theo lớp được ghi vào `by_lop` của Dataset 2. Script: `data/build_summary.py` |
+| Số dòng / số đoạn | 2 lớp (H201, H202). Ví dụ Day04: H201 19 học viên / 174 lượt, H202 19 học viên / 208 lượt |
+| Phiên bản / ngày lấy | 28/11/2026 |
+| Nhãn | `synthetic` (API trả `synthetic: true`, giao diện ghi "Phân lớp giả lập") |
 | Giới hạn | Số theo lớp là **giả**: chỉ kiểm được code lọc đúng, không nói gì về lớp thật. Mã lớp "H201" trong câu thử chưa xác nhận là mã thật |
 
-**Data `synthetic` (nhóm tự sinh):** cách sinh __ · seed 42 · người kiểm __ · số dòng đã kiểm tay __. Data tự dựng **không phải bằng chứng pain**.
+**Data `synthetic` (nhóm tự sinh):** cách sinh: xáo mã học viên rồi chia đều 2 lớp (`data/build_summary.py`) · seed 42 · người kiểm __ · số dòng đã kiểm tay __. Data tự dựng **không phải bằng chứng pain**.
 
 ## Dataset 4 · Khảo sát Lab Coach / Key Coach (`evidence/survey/results.csv`)
 
