@@ -28,7 +28,8 @@ for _stream in (sys.stdout, sys.stderr):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "data", "preclass", "answers.csv")
-OUT = os.path.join(ROOT, "data", "wrong_answers_summary.json")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "data", "wrong_answers_summary.json")
+IS_TEST = len(sys.argv) > 2  # ghi ra file khác mặc định = bản thử (vd data/make_test_answers.py)
 CLASSES = ["H201", "H202"]   # mã lớp ví dụ, synthetic (chưa xác nhận là mã thật)
 SEED = 42
 STUDENT_CODE = re.compile(r"\bL0\d{3}\b")
@@ -99,7 +100,9 @@ def main():
 
     out = {
         "meta": {
-            "nguon": "answers.csv (data BTC), lan_thu = 1, was_correct = True/False, gộp theo (Day, ref)",
+            "nguon": "%s%s, lan_thu = 1, was_correct = True/False, gộp theo (Day, ref)" % (
+                os.path.basename(SRC), " (DỮ LIỆU THỬ, synthetic)" if IS_TEST else " (data BTC)"),
+            "du_lieu_thu": IS_TEST,
             "script": "data/build_summary.py",
             "ngay_dung": date.today().isoformat(),
             "lop_synthetic": True,

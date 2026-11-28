@@ -11,7 +11,10 @@ import os
 from tracing import tool, TOOLS  # noqa: F401  (TOOLS: danh sách công cụ đã đăng ký)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SUMMARY_PATH = os.path.join(ROOT, "data", "wrong_answers_summary.json")
+# Đổi nguồn bằng biến SUMMARY_PATH (vd bản thử data/test/wrong_answers_summary_test.json); tương đối tính từ gốc repo.
+# Không đặt biến này khi chạy eval: số `expected` của bộ câu thử lấy từ data thật.
+_summary = (os.environ.get("SUMMARY_PATH") or "").strip() or os.path.join("data", "wrong_answers_summary.json")
+SUMMARY_PATH = _summary if os.path.isabs(_summary) else os.path.join(ROOT, _summary)
 MIN_N = 10  # N < 10 lượt trả lời lần đầu của một câu → mau_nho (spec.md §4, G10)
 
 _cache = {"mtime": None, "data": None}

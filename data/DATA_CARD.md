@@ -42,6 +42,18 @@
 
 **Data `synthetic` (nhóm tự sinh):** cách sinh: xáo mã học viên rồi chia đều 2 lớp (`data/build_summary.py`) · seed 42 · người kiểm __ · số dòng đã kiểm tay __. Data tự dựng **không phải bằng chứng pain**.
 
+## Dataset 5 · Dữ liệu thử câu đúng / sai (`data/test/`) — **`synthetic`**
+
+| | |
+|---|---|
+| Dùng để làm gì | **Chỉ** để test giao diện và luồng (thứ tự câu, ngưỡng `mau_nho` N = 9 / 10, Day toàn mẫu nhỏ, Day không có câu sai, bỏ qua lượt làm lại và dòng không chấm). **Không** dùng làm bằng chứng, **không** chạy eval |
+| Từ đâu | Nhóm tự sinh bằng `python data/make_test_answers.py` (seed 2026). Số `sai/N` mỗi câu đặt trước trong script; chỉ việc học viên nào sai là ngẫu nhiên |
+| Xử lý những bước gì | Ghi `data/test/answers_test.csv` cùng cột với Dataset 1, rồi dựng `data/test/wrong_answers_summary_test.json` bằng `data/build_summary.py` (cùng script với data thật). Dùng bằng biến `SUMMARY_PATH` |
+| Số dòng / số đoạn | 425 dòng · 5 Day · 22 câu · 402 lượt lần đầu có chấm · 96 lượt sai · 91 học viên giả lập (`T0001`…) |
+| Phiên bản / ngày lấy | 28/11/2026 |
+| Nhãn | `synthetic` (JSON có `meta.du_lieu_thu: true`) |
+| Giới hạn | Mã câu và khái niệm do nhóm đặt, không phải câu thật của khoá. Bảng kết quả mong đợi: `data/test/README.md` |
+
 ## Dataset 4 · Khảo sát Lab Coach / Key Coach (`evidence/survey/results.csv`)
 
 | | |
