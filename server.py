@@ -176,6 +176,15 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Max-Age", "600")
         self.end_headers()
 
+    def do_HEAD(self):
+        if urlparse(self.path).path == "/api/health":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return
+        return super().do_HEAD()
+
     def do_GET(self):
         url = urlparse(self.path)
         if url.path.startswith("/api/"):
