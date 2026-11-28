@@ -20,7 +20,10 @@ function fromStorage() {
 }
 
 export function loadConfig() {
-  const envMode = import.meta.env.VITE_API_MODE === 'live' ? 'live' : 'mock'
+  // Mặc định: bản build (server.py phục vụ frontend/dist, có BE cùng origin) → live; `npm run dev` → mock.
+  // Đặt VITE_API_MODE=live|mock để ép một chế độ.
+  const fallback = import.meta.env.PROD ? 'live' : 'mock'
+  const envMode = ['live', 'mock'].includes(import.meta.env.VITE_API_MODE) ? import.meta.env.VITE_API_MODE : fallback
   // baseUrl rỗng = cùng origin (dev: đi qua proxy /api của Vite; prod: BE phục vụ luôn frontend/dist)
   return { mode: envMode, baseUrl: '', ...fromStorage(), ...fromUrl() }
 }

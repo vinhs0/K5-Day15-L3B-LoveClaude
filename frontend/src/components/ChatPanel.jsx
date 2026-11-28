@@ -152,7 +152,11 @@ export default function ChatPanel({ api, scope, items, groups, raised, onHighlig
     }
   }
 
+  // Đặt trên thanh Duyệt (khi có), chiều cao trừ đúng phần đáy để đầu cửa sổ không lọt khỏi mép trên màn hình
   const bottom = raised ? 'bottom-48 sm:bottom-28' : 'bottom-5'
+  const height = raised
+    ? 'h-[min(640px,calc(100dvh-13rem))] sm:h-[min(640px,calc(100dvh-8.5rem))]'
+    : 'h-[min(640px,calc(100dvh-2.5rem))]'
 
   if (!open) {
     return (
@@ -173,8 +177,7 @@ export default function ChatPanel({ api, scope, items, groups, raised, onHighlig
     <section
       role="dialog"
       aria-label="Hỏi đáp về bản tin"
-      className={`no-print card anim-slide-in fixed left-4 right-4 z-30 flex max-h-[min(640px,calc(100vh-8rem))] flex-col overflow-hidden sm:left-auto sm:right-5 sm:w-[420px] ${bottom}`}
-      style={{ height: 'min(640px, calc(100vh - 8rem))' }}
+      className={`no-print card anim-slide-in fixed left-4 right-4 z-30 flex min-h-[280px] flex-col overflow-hidden sm:left-auto sm:right-5 sm:w-[420px] ${bottom} ${height}`}
     >
       <header className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
         <div className="min-w-0">
@@ -231,6 +234,9 @@ export default function ChatPanel({ api, scope, items, groups, raised, onHighlig
           ref={inputRef}
           rows={2}
           maxLength={1000}
+          data-gramm="false"
+          data-gramm_editor="false"
+          data-enable-grammarly="false"
           className="textarea max-h-32 min-h-11 flex-1 resize-none"
           placeholder="Hỏi về bản tin… (Enter để gửi)"
           value={input}

@@ -9,7 +9,8 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     server: {
       port: 5173,
-      proxy: { '/api': { target: env.VITE_BE_URL || 'http://localhost:8000', changeOrigin: true } },
+      // 127.0.0.1 thay vì localhost: Node 17+ phân giải localhost ra ::1 (IPv6), còn server.py chỉ nghe IPv4 → 502
+      proxy: { '/api': { target: env.VITE_BE_URL || 'http://127.0.0.1:8000', changeOrigin: true } },
     },
     // build ra dist/ với đường dẫn tương đối để BE phục vụ tĩnh ở bất kỳ prefix nào
     base: './',
