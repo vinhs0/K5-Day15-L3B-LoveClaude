@@ -195,5 +195,19 @@ export function createMockAdapter() {
       if (body._mock === 'be_error') throw new NetworkError('Không kết nối được BE (giả lập trong bản mock).')
       return buildSummary(body)
     },
+    // Bản mock không có model: trả lời cố định từ bảng câu sai của bản tin đang mở.
+    async chat(body) {
+      await wait(700)
+      requireSession()
+      const fixture = FIXTURES[`${body.scope?.day}|${body.scope?.lop || ''}`]
+      const top = fixture?.items?.[0]
+      if (!top) return { status: 'khong_co_du_lieu', answer: 'Bản mock chưa có số cho bản tin này.', refs: [] }
+      return {
+        status: 'ok',
+        answer: `Bản mock — chưa nối model nên chưa trả lời được câu hỏi.\nCâu sai nhiều nhất trong bản tin: ${top.ref} (${top.sai}/${top.n}).\nBật Live BE trong menu Demo để hỏi đáp thật.`,
+        refs: [top.ref],
+        trace: { model: 'mock', tokens_in: 0, tokens_out: 0 },
+      }
+    },
   }
 }

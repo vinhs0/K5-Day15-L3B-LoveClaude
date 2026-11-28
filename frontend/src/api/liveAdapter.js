@@ -63,5 +63,6 @@ export function createLiveAdapter(baseUrl = '') {
     listDays: () => request('/api/days'),
     listClasses: (day) => request(`/api/classes?day=${encodeURIComponent(day)}`),
     summarize: (body) => post('/api/summary', body),
+    chat: (body) => post('/api/chat', body),
   }
 }

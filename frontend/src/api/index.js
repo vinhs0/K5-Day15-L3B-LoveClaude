@@ -32,5 +32,11 @@ export function createApi(config) {
       if (raw.mode === 'mock' && res.status === 'mock_chua_co') return res
       return assertSummaryShape(res)
     },
+    /** Hỏi đáp về bản tin đang mở. body: { scope: {day, lop}, question, history: [{role, text}], groups } */
+    async chat(body) {
+      const res = assertAnonymous(await raw.chat(body))
+      if (!res || typeof res.answer !== 'string') throw new Error('Response /api/chat thiếu trường answer.')
+      return res
+    },
   }
 }

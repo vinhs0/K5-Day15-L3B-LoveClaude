@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthError, createApi, loadConfig, saveConfig } from './api/index.js'
 import LoginPage from './components/LoginPage.jsx'
+import ChatPanel from './components/ChatPanel.jsx'
 import { Header, NAV, Sidebar } from './components/Shell.jsx'
 import Icon from './components/Icon.jsx'
 import ScopeBar from './components/ScopeBar.jsx'
@@ -588,6 +589,19 @@ export default function App() {
           {showBar && <ActionBar state={draftState} decidedAt={decidedAt} canSave={groups.length > 0} {...actions} />}
         </div>
       </div>
+
+      {page === 'prebrief' && result && ['ok', 'fallback'].includes(result.status) && !loading && !error && !presenting && (
+        <ChatPanel
+          key={`chat-${result.request_id}`}
+          api={api}
+          scope={result.scope}
+          items={result.items}
+          groups={isOk && draftState !== 'dismissed' ? groups : []}
+          raised={showBar}
+          onHighlight={setHighlight}
+          onAuthLost={onAuthLost}
+        />
+      )}
 
       {drawer}
 

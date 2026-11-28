@@ -81,6 +81,20 @@ Request: FE gửi **một trong hai** dạng.
 
 Response: xem mục 3 và 4.
 
+### `POST /api/chat`
+Hỏi đáp về **bản tin đang mở** (cửa sổ "Hỏi về bản tin" trong tab Bản tin). Cần đăng nhập.
+```json
+{ "scope": { "day": "Day04", "lop": null }, "question": "Nên chữa câu nào trước?",
+  "history": [ { "role": "user", "text": "…" }, { "role": "assistant", "text": "…" } ],
+  "groups": [ { "title": "…", "minutes": 4, "refs": ["d04-on-cot-hai"], "fix": "…", "quick_check": "…", "hypothesis": "…" } ] }
+```
+- BE **tự lấy lại số** bằng `get_wrong_answers(day, lop)`, không dùng số FE gửi. `groups` là kế hoạch đang hiện (giảng viên có thể đã sửa), chỉ dùng làm chữ tham khảo. `history` tối đa 8 lượt.
+- Response: `{ "status": "ok" | "tu_choi" | "lech" | "khong_co_du_lieu", "answer": "…", "refs": ["<ref>"], "reason"?: "…", "trace": { "model", "tokens_in", "tokens_out" } }`.
+  - `tu_choi`: câu đòi mã / tên học viên, ghi đè hướng dẫn, sửa điểm — chặn bằng code, không gọi model. Nhờ đăng Discord / LMS → `ok` với câu trả lời cố định, không gọi model.
+  - `lech`: câu trả lời có `x/N`, mã câu hay mã khái niệm không có trong dữ liệu, hoặc chuỗi giống mã học viên → BE ẩn câu trả lời của model.
+  - `refs`: các câu được nhắc tới; FE hiện chip `ref sai/n` (lấy từ `items` của bản tin), rê chuột thì tô sáng câu đó trong bảng.
+- `answer` có thể có `**đậm**`, `` `mã` `` và dòng `- `; FE chỉ hiện ba kiểu này, không chèn HTML.
+
 ## 3. `status` và việc FE làm
 
 | `status` | Khi nào (spec.md §4 / §6) | Trường bắt buộc | FE hiển thị |

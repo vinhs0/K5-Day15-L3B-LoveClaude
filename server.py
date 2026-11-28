@@ -15,6 +15,8 @@ API (frontend/API_CONTRACT.md):
     GET  /api/days                → {days: [...]}                        (list_days)           — cần đăng nhập
     GET  /api/classes?day=Day04   → {day, classes, synthetic}            (list_classes)        — cần đăng nhập
     POST /api/summary             → response theo API_CONTRACT.md mục 4  (answer(text))       — cần đăng nhập
+    POST /api/chat                {scope, question, history, groups} → {status, answer, refs}  — cần đăng nhập
+                                  (hỏi đáp về bản tin đang mở, codebase/chat.py)
 Chưa đăng nhập / hết phiên → HTTP 401 {"error", "code": "chua_dang_nhap"}.
 Không endpoint nào gửi tin, ghi điểm hay ghi vào hệ thống bài nộp. Tài khoản + phiên lưu ở SQLite (auth.py).
 
@@ -44,6 +46,7 @@ sys.path.insert(0, os.path.join(ROOT, "codebase"))
 import ai, tracing                                    # noqa: E401,E402  (ai đọc .env — phải nạp trước auth)
 import auth                                           # noqa: E402
 from agent import answer                              # noqa: E402
+import chat                                           # noqa: E402
 from tools import list_classes, list_days             # noqa: E402
 
 DIST = os.path.join(ROOT, "frontend", "dist")
@@ -206,7 +209,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path
         routes = {"/api/auth/login": self.post_login, "/api/auth/logout": self.post_logout,
-                  "/api/summary": self.post_summary}
+                  "/api/summary": self.post_summary, "/api/chat": self.post_chat}
         if path not in routes:
             return self.send_error_json(404, "không có endpoint %s" % path)
         body = self.read_json()
@@ -253,6 +256,21 @@ class Handler(SimpleHTTPRequestHandler):
                                tokens_in=summary["tokens_in"], tokens_out=summary["tokens_out"],
                                model_calls=summary["model_calls"], tool_calls=summary["tool_calls"])
         return self.send_json(result)
+
+    def post_chat(self, body):
+        """Hỏi đáp về bản tin đang mở (codebase/chat.py). Body: {scope: {day, lop}, question, history, groups}."""
+        if not self.require_user():
+            return
+        tracing.begin("chat")
+        try:
+            res = chat.ask(body.get("scope"), body.get("question"), body.get("history"), body.get("groups"))
+        except Exception as e:  # lỗi gọi model → HTTP 500, FE hiện lỗi trong cửa sổ chat
+            tracing.end()
+            return self.send_error_json(500, "%s: %s" % (type(e).__name__, e))
+        summary, _events = tracing.end()
+        res["trace"] = {"model": ", ".join(summary["models"]) or "—", "tokens_in": summary["tokens_in"],
+                        "tokens_out": summary["tokens_out"]}
+        return self.send_json(res)
 
 
 # ── dòng lệnh quản lý tài khoản ──────────────────────────────────────────────────────────────────────
