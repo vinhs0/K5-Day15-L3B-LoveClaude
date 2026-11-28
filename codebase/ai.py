@@ -51,6 +51,7 @@ MAX_TOKENS = 4096  # trần token ra (gồm cả token suy nghĩ của model "th
 URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
 URL_OPENAI = "https://api.openai.com/v1/chat/completions"
 URL_OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
+URL_DEEPSEEK = "https://api.deepseek.com/chat/completions"
 URL_CLAUDE = "https://api.anthropic.com/v1/messages"
 URL_OLLAMA = "http://localhost:11434/api/chat"
 
@@ -87,12 +88,14 @@ def call_gemini(system, user):
             "tokens_out": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)}
 
 
-def call_openai_compatible(url, system, user, limit_param="max_tokens"):
+def call_openai_compatible(url, system, user, limit_param="max_tokens", json_mode=False):
     """API theo định dạng OpenAI (OpenAI, OpenRouter, DeepSeek…). completion_tokens đã gồm token suy luận.
     OpenAI bắt dùng `max_completion_tokens` (model suy luận từ chối `max_tokens`); OpenRouter dùng `max_tokens`."""
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
-    data = post_json(url, {"Authorization": "Bearer " + API_KEY},
-                     {"model": MODEL_NAME, "messages": messages, limit_param: MAX_TOKENS})
+    body = {"model": MODEL_NAME, "messages": messages, limit_param: MAX_TOKENS}
+    if json_mode and "json" in (system or "").lower():
+        body["response_format"] = {"type": "json_object"}
+    data = post_json(url, {"Authorization": "Bearer " + API_KEY}, body)
     u = data["usage"]
     return {"text": data["choices"][0]["message"]["content"] or "",
             "tokens_in": u["prompt_tokens"], "tokens_out": u["completion_tokens"]}
@@ -119,6 +122,7 @@ PROVIDERS = {
     "gemini": call_gemini,
     "openai": lambda s, u: call_openai_compatible(URL_OPENAI, s, u, "max_completion_tokens"),
     "openrouter": lambda s, u: call_openai_compatible(URL_OPENROUTER, s, u),
+    "deepseek": lambda s, u: call_openai_compatible(URL_DEEPSEEK, s, u, json_mode=True),
     "anthropic": call_claude,
     "ollama": call_ollama,
 }

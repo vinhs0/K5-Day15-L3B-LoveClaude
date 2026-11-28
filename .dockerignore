@@ -1,0 +1,26 @@
+# Không bao giờ đóng gói bí mật, dữ liệu BTC thô, hoặc thư mục không cần thiết vào image
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+credentials*.json
+
+# Dữ liệu gốc BTC & bằng chứng
+data-btc/
+data/data/
+evidence/
+eval/
+cost/
+traces/
+
+# Build & cache cục bộ
+__pycache__/
+*.pyc
+.venv/
+venv/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
