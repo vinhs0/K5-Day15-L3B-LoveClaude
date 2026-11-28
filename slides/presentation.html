@@ -1131,14 +1131,14 @@ table.deck-tbl .mono { font-family: var(--font-mono); font-variant-numeric: tabu
          SLIDE 6 · TRANG 6 (GUIDE 5.1) — CHI PHÍ KHI DÙNG THẬT
          ═══════════════════════════════════════════════════════════════════════ -->
     <section class="slide" data-title="6. Chi phí khi dùng thật" data-sub="Chi phí / task thành công, 3 kịch bản (thấp · cơ sở · cao) và đối chiếu Impact"
-      data-notes="Trang 6 (Guide 5.1): Giải thích công thức Chi phí / task thành công = Chi phí mỗi phiên ÷ Tỉ lệ đạt Lượt 2 (tính theo giá trả phí, không tính 100%). Nhấn mạnh lợi thế kiến trúc: bước chặn đầu vào, tách regex và query tốn 0 token; chỉ gọi model 1 lần với JSON đã gộp gọn.">
+      data-notes="Trang 6 (Guide 5.1): Chi phí tính theo model gpt-6-luna (model chạy eval), giá BTC 25/11/2026: $0,10 vào / $0,50 ra mỗi 1M token. Token lấy thật từ run-2 (16 bản tin có gọi model: TB 1.432 vào / 1.156 ra) → ≈ $0,00072 / bản tin; ÷ tỉ lệ đạt 96% → ≈ $0,00075 / task thành công. Cơ sở 2 lớp × 19 buổi = 38 bản tin/tháng ≈ $0,027. Nói thật: đây là ước tính từ eval, chưa chạy python run.py simulate 50 phiên; kịch bản cao 5 lần chạy/buổi là tự ước tính.">
       <div class="s-head" style="margin-bottom:14px;">
         <div>
-          <div class="s-kicker">Trang 6 / 8 · Mô phỏng chi phí khi đưa vào dùng thật</div>
-          <h2 class="s-title">1 lượt LLM gọn nhẹ · Đối chiếu chi phí với ≥ 8,6 giờ tiết kiệm</h2>
-          <div class="s-subtitle">Công thức bắt buộc: <code>Chi phí / task thành công = Chi phí trung bình mỗi phiên ÷ Tỉ lệ đạt (Lượt 2)</code> · Tính theo giá gói trả phí.</div>
+          <div class="s-kicker">Trang 6 / 8 · Chi phí khi đưa vào dùng thật · model <code>gpt-6-luna</code></div>
+          <h2 class="s-title">≈ $0,03 / tháng cho 2 lớp · đối chiếu ≥ 8,6 giờ tiết kiệm</h2>
+          <div class="s-subtitle"><code>Chi phí / task thành công = Chi phí trung bình mỗi bản tin ÷ Tỉ lệ đạt Lượt 2 (96%)</code> · Giá gói trả phí, bảng giá BTC 25/11/2026.</div>
         </div>
-        <span class="s-tag">R6 · ≥ 50 phiên · seed 42</span>
+        <span class="s-tag">R6 · Token thật run-2 · chưa simulate</span>
       </div>
 
       <div class="s-body" style="gap:12px;">
@@ -1167,43 +1167,43 @@ table.deck-tbl .mono { font-family: var(--font-mono); font-variant-numeric: tabu
               Thời gian Lab Coach tiết kiệm ở quy mô 2 lớp L3 (cận dưới <code>spec.md §2</code>).
             </div>
             <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--brand-200);font-size:12.5px;" id="costVsImpactNote">
-              Chi phí cơ sở/tháng: <span class="pending-slot">Điền sau python run.py simulate</span>
+              Chi phí cơ sở: <strong>≈ $0,027 / tháng</strong> (gpt-6-luna, 38 bản tin) so với ≥ 8,6 giờ Lab Coach → chi phí model gần như không đáng kể.
             </div>
           </div>
         </div>
 
         <div class="card" style="padding:0;overflow:hidden;">
           <div style="padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:13.5px;">Bảng mô phỏng chi phí ≥ 2 mức model (<code>cost/cost-estimate.md</code>)</strong>
-            <span class="pill muted mono" id="simRunMeta">seed = 42 · ≥ 50 phiên</span>
+            <strong style="font-size:13.5px;">Chi phí theo token đo thật ở <code>run-2</code> × giá 2 mức model (USD)</strong>
+            <span class="pill muted mono" id="simRunMeta">run-2 · 16 bản tin gọi model · đạt 24/25 (96%)</span>
           </div>
           <table class="deck-tbl compact">
             <thead>
               <tr>
-                <th>Model (giá trả phí)</th>
-                <th>Chi phí / phiên</th>
+                <th>Model (giá $/1M token: vào · ra)</th>
+                <th>Chi phí / bản tin</th>
                 <th>Chi phí / task thành công</th>
-                <th>Tháng — Thấp</th>
-                <th>Tháng — Cơ sở</th>
-                <th>Tháng — Cao</th>
+                <th>Tháng — Thấp<br/><span style="font-weight:500;">1 lớp · 19 bản tin</span></th>
+                <th>Tháng — Cơ sở<br/><span style="font-weight:500;">2 lớp · 38 bản tin</span></th>
+                <th>Tháng — Cao<br/><span style="font-weight:500;">2 lớp × 5 lần/buổi · 190</span></th>
               </tr>
             </thead>
             <tbody id="costTableBody">
               <tr>
-                <td><strong>Model 1 (rẻ / mặc định)</strong> <span style="font-size:11.5px;color:var(--ink-3);">· deepseek-chat / flash-lite</span></td>
-                <td class="mono"><span class="pending-slot">simulate-N</span></td>
-                <td class="mono"><span class="pending-slot">÷ % đạt L2</span></td>
-                <td class="mono"><span class="pending-slot">—</span></td>
-                <td class="mono"><span class="pending-slot">—</span></td>
-                <td class="mono"><span class="pending-slot">—</span></td>
+                <td><strong>gpt-6-luna</strong> <span style="font-size:11.5px;color:var(--ink-3);">· 0,10 · 0,50 · model chạy eval</span></td>
+                <td class="mono">$0,00072</td>
+                <td class="mono"><strong>$0,00075</strong></td>
+                <td class="mono">$0,014</td>
+                <td class="mono"><strong>$0,027</strong></td>
+                <td class="mono">$0,14</td>
               </tr>
               <tr>
-                <td><strong>Model 2 (mức mạnh hơn)</strong> <span style="font-size:11.5px;color:var(--ink-3);">· đối chiếu độ nhạy giá</span></td>
-                <td class="mono"><span class="pending-slot">simulate-N</span></td>
-                <td class="mono"><span class="pending-slot">÷ % đạt L2</span></td>
-                <td class="mono"><span class="pending-slot">—</span></td>
-                <td class="mono"><span class="pending-slot">—</span></td>
-                <td class="mono"><span class="pending-slot">—</span></td>
+                <td><strong>gpt-6.1-terra</strong> <span style="font-size:11.5px;color:var(--ink-3);">· 1,00 · 5,00 · độ nhạy giá</span></td>
+                <td class="mono">$0,0072</td>
+                <td class="mono"><strong>$0,0075</strong></td>
+                <td class="mono">$0,14</td>
+                <td class="mono"><strong>$0,27</strong></td>
+                <td class="mono">$1,37</td>
               </tr>
             </tbody>
           </table>
@@ -1211,7 +1211,7 @@ table.deck-tbl .mono { font-family: var(--font-mono); font-variant-numeric: tabu
       </div>
 
       <div class="s-foot">
-        <span>Nguồn: <code>cost/personas.yaml</code> · <code>cost/cost-estimate.md</code> · <code>spec.md §2 &amp; §8</code> · Chạy <code>python run.py simulate</code> để dán số thật</span>
+        <span>Nguồn: token <code>eval/run-2.csv</code> · giá <code>further-reading/model-prices.md</code> (25/11/2026) · 19 buổi/lớp/tháng <code>spec.md §2</code> <em>(tự ước tính)</em> · 5 lần/buổi <em>(tự ước tính)</em></span>
         <span>Slide 6 / 8</span>
       </div>
     </section>
@@ -1252,7 +1252,7 @@ table.deck-tbl .mono { font-family: var(--font-mono); font-variant-numeric: tabu
             <div class="sec-label">3 · Dẫn số từ Trang 6 (Hiệu quả)</div>
             <div class="stat-num sm">1 lượt LLM</div>
             <p class="stat-desc" style="margin-top:8px;">
-              Workflow cố định tốn <code>0 token</code> ở mọi ca biên/từ chối và chỉ gửi số đã gộp → chi phí rất nhỏ so với <strong>≥ 8,6 giờ</strong> công giảng viên mỗi tháng. Đo ở run-2: <code>9/25</code> câu 0 token, ca gọi model trung bình ~<code>1.432</code> token vào / ~<code>1.156</code> token ra (quy ra tiền: chờ <code>simulate</code>).
+              Workflow cố định tốn <code>0 token</code> ở mọi ca biên/từ chối và chỉ gửi số đã gộp → chi phí rất nhỏ so với <strong>≥ 8,6 giờ</strong> công giảng viên mỗi tháng. Đo ở run-2: <code>9/25</code> câu 0 token, ca gọi model trung bình ~<code>1.432</code> token vào / ~<code>1.156</code> token ra → gpt-6-luna <strong>≈ $0,00072 / bản tin</strong>, ≈ $0,027 / tháng cho 2 lớp.
             </p>
           </div>
         </div>
@@ -1400,6 +1400,7 @@ const SLIDE_METRICS = {
     "<strong>Còn trượt B10:</strong> tiêu chí viết theo số cả Day05 (12/15), output trả số lớp H201 giả lập (6/7) — giữ nguyên, không sửa <code>expected</code>.",
     "<strong>Rủi ro ngoài tiêu chí:</strong> Lượt 2 model gợi ý lệch khái niệm cho <code>d04-on-cot-hai</code> ở 5 output (B02, B11, B13, B14, B24) — kiểm trích dẫn không bắt được, chỉ người duyệt chặn.",
   ],
+  // Slide 6 đang ghi tĩnh trong HTML (ước tính từ token run-2 × giá gpt-6-luna). Chạy simulate xong thì điền 3 mục dưới để ghi đè.
   simulationMeta: null, // vd: "simulate-1 · 50 phiên · seed = 42 · tỉ lệ đạt L2 = 91,7%"
   costVsImpact: null,   // vd: "Chi phí cơ sở: ~$0,35/tháng vs tiết kiệm ≥ 8,6 giờ Lab Coach → Rất đáng làm."
   costRows: null,       // vd: [{ model: "deepseek-chat", perSession: "$0,0008", perSuccess: "$0,0009", low: "$0,12", base: "$0,35", high: "$0,70" }]
