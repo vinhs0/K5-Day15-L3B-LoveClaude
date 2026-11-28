@@ -5,7 +5,7 @@ import { assertAnonymous, assertSummaryShape } from './guard.js'
 
 export { loadConfig, saveConfig } from './config.js'
 export { GuardError } from './guard.js'
-export { NetworkError } from './liveAdapter.js'
+export { AuthError, NetworkError } from './liveAdapter.js'
 
 export function createApi(config) {
   const raw = config.mode === 'live' ? createLiveAdapter(config.baseUrl) : createMockAdapter()
@@ -13,6 +13,11 @@ export function createApi(config) {
   return {
     mode: raw.mode,
     health: () => raw.health(),
+    /** Người dùng đang đăng nhập ({username, display_name}) hoặc null. */
+    me: () => raw.me(),
+    /** Ném AuthError nếu sai tên / mật khẩu hoặc đang bị tạm khoá. */
+    login: (username, password) => raw.login(username, password),
+    logout: () => raw.logout(),
     async listDays() {
       const res = assertAnonymous(await raw.listDays())
       return Array.isArray(res) ? res : res.days || []

@@ -36,3 +36,8 @@ evidence/**/raw-*
 data-btc
 data-btc/
 data/data
+# Database tài khoản / phiên đăng nhập (server.py, auth.py)
+# *.db
+# *.db-journal
+# *.db-wal
+# *.db-shm

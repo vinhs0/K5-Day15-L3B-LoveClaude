@@ -241,6 +241,7 @@ Nguồn mọi số: script `evidence/scripts/teacher_wrong_answers.py` (đọc `
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
 | 28/11 | Viết BE: `data/build_summary.py` → `data/wrong_answers_summary.json` (Dataset 2 + phân lớp `synthetic` Dataset 3), 3 công cụ trong `codebase/tools.py`, luồng `codebase/agent.py` theo §4 (trả thêm khoá `result` cho giao diện), `server.py` nối `frontend/` với `answer()` | §4 "Phần nào còn giả": công cụ và luồng còn là ví dụ; FE cần BE theo `frontend/API_CONTRACT.md`. Không đổi chuẩn "đạt", câu thử hay metric |
+| 28/11 | Thêm đăng nhập / đăng xuất: tài khoản + phiên lưu SQLite (`auth.py`, `data/prebrief.db`, không commit), mật khẩu băm PBKDF2, tài khoản tạo bằng `python server.py adduser`. API dữ liệu trả 401 khi chưa đăng nhập; giao diện có màn đăng nhập, nút đăng xuất, bản đã duyệt lưu riêng theo tài khoản | Chỉ người phụ trách lớp được xem bản tin của khoá; dùng chung máy không thấy bản duyệt của người khác. Không đổi luồng `answer()`, eval hay chuẩn "đạt" |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

@@ -227,8 +227,11 @@ Muốn có tab **Trace** trong menu Demo hiện từng bước (✓ / ✗), thê
 
 ```bash
 cd frontend && npm install && npm run build && cd ..
-python server.py                     # http://localhost:8000
+python server.py adduser coach01 --name "Lab Coach 01"   # tạo tài khoản (hỏi mật khẩu, lưu data/prebrief.db)
+python server.py                     # http://localhost:8000 → đăng nhập
 ```
+
+Quản lý tài khoản: `python server.py users` · `passwd <tên>` (đổi mật khẩu, đăng xuất mọi phiên) · `deluser <tên>`. Chi tiết endpoint đăng nhập: API_CONTRACT.md mục 2.
 
 Cần sửa FE trong lúc ghép thì dùng `cd frontend && npm run dev`, mở `http://localhost:5173/?api=live`. Vite tự chuyển `/api` sang cổng 8000.
 

@@ -65,7 +65,7 @@ export function Sidebar({ page, onNavigate, inboxCount }) {
   )
 }
 
-export function Header({ mode, onOpenDemo, page, onNavigate, inboxCount }) {
+export function Header({ mode, onOpenDemo, page, onNavigate, inboxCount, user, onLogout }) {
   return (
     <header className="no-print">
       <div className="flex items-center justify-between gap-4 pb-2 pt-7">
@@ -91,6 +91,16 @@ export function Header({ mode, onOpenDemo, page, onNavigate, inboxCount }) {
             <Icon name="play" size={18} />
             Demo
           </button>
+          {user && (
+            <div className="flex items-center gap-1 rounded-ctl border border-line bg-paper pl-3.5" title={`Đăng nhập: ${user.username}`}>
+              <Icon name="user" size={18} className="shrink-0 text-ink-3" />
+              <span className="hidden max-w-[14ch] truncate text-label font-semibold md:inline">{user.display_name || user.username}</span>
+              <button type="button" onClick={onLogout} className="btn-ghost btn-md px-3.5" aria-label="Đăng xuất">
+                <Icon name="logout" size={18} />
+                <span className="hidden sm:inline">Đăng xuất</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
       {/* điều hướng trên màn hẹp */}

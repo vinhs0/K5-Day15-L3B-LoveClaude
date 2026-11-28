@@ -14,7 +14,7 @@ import okDay04H201 from '../mock/fixtures/ok-day04-h201-synthetic.json'
 import okDay05 from '../mock/fixtures/ok-day05.json'
 import okDay07 from '../mock/fixtures/ok-day07.json'
 import mauNhoDay13 from '../mock/fixtures/mau-nho-day13.json'
-import { NetworkError } from './liveAdapter.js'
+import { AuthError, NetworkError } from './liveAdapter.js'
 
 const FIXTURES = {
   'Day01|': okDay01,
@@ -139,6 +139,22 @@ function buildSummary(body) {
   return res
 }
 
+// Phiên đăng nhập giả: bản mock không có BE nên KHÔNG kiểm mật khẩu, chỉ nhớ tên trong trình duyệt.
+const SESSION_KEY = 'fe-mock:session'
+
+function readSession() {
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
+  } catch {
+    return null
+  }
+}
+
+// Giống BE: chưa đăng nhập thì các API dữ liệu trả 401.
+function requireSession() {
+  if (!readSession()) throw new AuthError('Chưa đăng nhập hoặc phiên đã hết hạn.', 'chua_dang_nhap')
+}
+
 export function createMockAdapter() {
   return {
     mode: 'mock',
@@ -146,16 +162,36 @@ export function createMockAdapter() {
       await wait(150)
       return { ok: true, provider: 'mock', model: 'mock' }
     },
+    async me() {
+      await wait(80)
+      return readSession()
+    },
+    async login(username, password) {
+      await wait(300)
+      const name = (username || '').trim().toLowerCase()
+      if (!name || !password) throw new AuthError('Nhập tên đăng nhập và mật khẩu.')
+      const user = { username: name, display_name: name }
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user))
+      return user
+    },
+    async logout() {
+      await wait(80)
+      localStorage.removeItem(SESSION_KEY)
+      return { ok: true }
+    },
     async listDays() {
       await wait(120)
+      requireSession()
       return { days: clone(daysData.days) }
     },
     async listClasses(day) {
       await wait(120)
+      requireSession()
       return { day, classes: [...classesData.classes], synthetic: classesData.synthetic }
     },
     async summarize(body) {
       await wait(1600) // đủ lâu để thấy màn chờ theo bước khi demo
+      requireSession()
       if (body._mock === 'be_error') throw new NetworkError('Không kết nối được BE (giả lập trong bản mock).')
       return buildSummary(body)
     },

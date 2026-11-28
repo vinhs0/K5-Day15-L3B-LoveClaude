@@ -1,6 +1,6 @@
 # API contract: FE "Bản tin lỗi pre-class" ↔ BE
 
-FE gọi **4 endpoint JSON** dưới đây. BE trả đúng hình dạng này thì bấm "Live BE" là ghép chạy, không phải sửa UI.
+FE gọi **4 endpoint dữ liệu + 3 endpoint đăng nhập** (JSON) dưới đây. BE trả đúng hình dạng này thì bấm "Live BE" là ghép chạy, không phải sửa UI.
 Mẫu response đầy đủ nằm ở `frontend/src/mock/fixtures/*.json`. Đó cũng là chính dữ liệu bản mock đang dùng.
 
 ## 0. Ghép nối
@@ -9,7 +9,7 @@ Mẫu response đầy đủ nằm ở `frontend/src/mock/fixtures/*.json`. Đó 
 |---|---|---|
 | Dev: `npm run dev` (cổng 5173) | `/api/*` → Vite proxy → `VITE_BE_URL` (mặc định `http://localhost:8000`) | Không vướng CORS |
 | Bản build: `npm run build` → `frontend/dist/` | `/api/*` cùng origin | BE phục vụ tĩnh `frontend/dist/` ở `/` và API ở `/api` |
-| BE ở origin khác | `?api=live&base=http://host:port` hoặc ô "Địa chỉ BE" trong menu Demo | BE phải bật CORS cho origin của FE |
+| BE ở origin khác | `?api=live&base=http://host:port` hoặc ô "Địa chỉ BE" trong menu Demo | BE phải bật CORS **kèm credentials** cho origin của FE (FE gửi `credentials: 'include'` để mang cookie phiên) |
 
 Bật Live: menu **Demo → Nguồn dữ liệu → Live BE**, hoặc thêm `?api=live` vào URL.
 
@@ -19,15 +19,34 @@ Bật Live: menu **Demo → Nguồn dữ liệu → Live BE**, hoặc thêm `?ap
   Các tình huống nghiệp vụ (thiếu Day, sai lớp, từ chối…) trả **HTTP 200** kèm `status` (mục 3).
 - **Ẩn danh:** không response nào được có mã học viên dạng `L0xxx` hay khoá `hv`. FE có thêm một lớp chặn (`src/api/guard.js`): thấy là **không hiển thị gì** và báo lỗi. Đây chỉ là lớp phòng thủ thêm; BE vẫn phải gộp theo câu trước khi gọi model (spec.md §4).
 - **Số chỉ lấy từ `items`.** Mỗi nhóm lỗi trong `draft.groups` chỉ trỏ tới `ref`; FE tự ghép `sai/n` từ `items`. Model không cần (và không nên) tự viết `x/N` vào các trường chữ.
-- Không endpoint nào có tác động ra ngoài. Duyệt / Sửa / Bỏ qua **chỉ lưu ở trình duyệt** (localStorage), nên không cần API.
+- Không endpoint nào có tác động ra ngoài. Duyệt / Sửa / Bỏ qua **chỉ lưu ở trình duyệt** (localStorage, mỗi tài khoản một ngăn riêng), nên không cần API.
+- **Đăng nhập:** `/api/days`, `/api/classes`, `/api/summary` cần phiên đăng nhập (cookie `prebrief_session`, HttpOnly, SameSite=Lax). Chưa đăng nhập / hết phiên → **HTTP 401** `{ "error": "…", "code": "chua_dang_nhap" }`; FE đưa về màn đăng nhập. `/api/health` không cần đăng nhập.
+- POST chỉ nhận `Content-Type: application/json` (khác thì 415).
 
 ## 2. Endpoint
 
 ### `GET /api/health`
 ```json
-{ "ok": true, "provider": "gemini", "model": "gemini-3.5-flash" }
+{ "ok": true, "provider": "gemini", "model": "gemini-3.5-flash", "auth": true }
 ```
-Chỉ dùng cho nút "Kiểm tra" trong menu Demo.
+Chỉ dùng cho nút "Kiểm tra" trong menu Demo. Không cần đăng nhập.
+
+### `POST /api/auth/login`
+Request `{ "username": "coach01", "password": "…" }` (tên không phân biệt hoa thường, bỏ khoảng trắng hai đầu).
+
+| HTTP | Body | Khi nào |
+|---|---|---|
+| 200 + `Set-Cookie` | `{ "user": { "username": "coach01", "display_name": "Lab Coach 01" } }` | đúng tên + mật khẩu |
+| 401 | `{ "error": "Sai tên đăng nhập hoặc mật khẩu", "code": "sai_dang_nhap" }` | sai tên **hoặc** sai mật khẩu (cùng một câu, không lộ tên nào có thật) |
+| 429 | `{ "error": "Sai quá nhiều lần. Thử lại sau N giây.", "code": "tam_khoa" }` | sai 5 lần trong 10 phút (theo IP + tên) → khoá 5 phút |
+
+### `POST /api/auth/logout`
+Request `{}`. Xoá phiên trên BE và cookie → `{ "ok": true }`.
+
+### `GET /api/auth/me`
+`{ "user": { "username", "display_name" } }`, hoặc 401 nếu chưa đăng nhập. FE gọi khi mở trang và khi đổi Mock ↔ Live.
+
+Tài khoản do người phụ trách tạo bằng `python server.py adduser <tên> --name "…"`, không có endpoint tự đăng ký. Bản mock không kiểm mật khẩu: nhập tên bất kỳ là vào.
 
 ### `GET /api/days`
 Tương ứng `list_days()`. FE nhận cả mảng trần lẫn `{ "days": [...] }`.

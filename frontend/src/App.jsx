@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { createApi, loadConfig, saveConfig } from './api/index.js'
+import { AuthError, createApi, loadConfig, saveConfig } from './api/index.js'
+import LoginPage from './components/LoginPage.jsx'
 import { Header, NAV, Sidebar } from './components/Shell.jsx'
 import Icon from './components/Icon.jsx'
 import ScopeBar from './components/ScopeBar.jsx'
@@ -16,7 +17,7 @@ import { Banner } from './components/Badges.jsx'
 import { BUDGET } from './components/TimeBudget.jsx'
 import InboxPage from './pages/InboxPage.jsx'
 import { scopeKey } from './lib/format.js'
-import { clearAllDecisions, clearDecision, getDecision, listApproved, patchDecision, saveDecision } from './lib/storage.js'
+import { clearAllDecisions, clearDecision, getDecision, listApproved, patchDecision, saveDecision, setStorageUser } from './lib/storage.js'
 import { buildDraftText, buildTableText } from './lib/copyText.js'
 import { buildReviewMarkdown } from './lib/review.js'
 
@@ -72,6 +73,12 @@ export default function App() {
   const api = useMemo(() => createApi(config), [config])
   const [page, setPage] = useState(pageFromHash)
 
+  // Đăng nhập: undefined = đang kiểm phiên · null = chưa đăng nhập · {username, display_name}
+  const [user, setUser] = useState(undefined)
+  const [authNotice, setAuthNotice] = useState(null)
+  const userRef = useRef(null)
+  userRef.current = user
+
   const [days, setDays] = useState([])
   const [classes, setClasses] = useState({ classes: [], synthetic: false })
   const [day, setDay] = useState('')
@@ -117,32 +124,117 @@ export default function App() {
     }
   }, [])
 
+  // Xoá mọi thứ đang hiện trên màn (dùng khi đăng xuất / hết phiên), để người sau không thấy bản tin của người trước
+  const resetWorkspace = useCallback(() => {
+    setResult(null)
+    setError(null)
+    setLastReq(null)
+    setLastExchange(null)
+    setText('')
+    setDay('')
+    setLop('')
+    setDays([])
+    setClasses({ classes: [], synthetic: false })
+    setGroups([])
+    setBeforeEdit(null)
+    setDecidedAt(null)
+    setDraftState('draft')
+    setHighlight([])
+    setPresenting(false)
+  }, [])
+
+  const signOutLocally = useCallback(
+    (notice) => {
+      resetWorkspace()
+      setStorageUser('')
+      setUser(null)
+      setAuthNotice(notice)
+    },
+    [resetWorkspace],
+  )
+
+  // BE trả 401 giữa chừng (hết phiên, bị đổi mật khẩu) → về màn đăng nhập
+  const onAuthLost = useCallback(
+    () =>
+      signOutLocally(
+        userRef.current
+          ? { tone: 'warn', text: 'Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục.' }
+          : { tone: 'info', text: 'Cần đăng nhập trước khi xem bản tin.' },
+      ),
+    [signOutLocally],
+  )
+
+  // Kiểm phiên mỗi khi đổi nguồn dữ liệu (Mock ↔ Live, địa chỉ BE)
   useEffect(() => {
     let alive = true
+    setUser(undefined)
     api
-      .listDays()
-      .then((d) => alive && setDays(d.filter((x) => x.has_data !== false)))
+      .me()
+      .then((u) => {
+        if (!alive) return
+        setStorageUser(u?.username)
+        setUser(u || null)
+      })
       .catch((e) => {
         if (!alive) return
-        setDays([])
-        setError(e)
+        setStorageUser('')
+        setUser(null)
+        setAuthNotice({ tone: 'error', text: `${e.message} Mở menu Demo để đổi nguồn dữ liệu.` })
       })
     return () => {
       alive = false
     }
   }, [api])
 
+  const login = async (username, password) => {
+    const u = await api.login(username, password)
+    resetWorkspace()
+    setStorageUser(u.username)
+    setAuthNotice(null)
+    setUser(u)
+  }
+
+  const logout = async () => {
+    try {
+      await api.logout()
+    } catch {
+      // vẫn đăng xuất ở trình duyệt dù BE không trả lời; phiên trên BE tự hết hạn
+    }
+    signOutLocally({ tone: 'info', text: 'Đã đăng xuất.' })
+  }
+
   useEffect(() => {
-    if (!day) return
+    if (!user) return
+    let alive = true
+    api
+      .listDays()
+      .then((d) => alive && setDays(d.filter((x) => x.has_data !== false)))
+      .catch((e) => {
+        if (!alive) return
+        if (e instanceof AuthError) return onAuthLost()
+        setDays([])
+        setError(e)
+      })
+    return () => {
+      alive = false
+    }
+  }, [api, user, onAuthLost])
+
+  useEffect(() => {
+    if (!day || !user) return
     let alive = true
     api
       .listClasses(day)
       .then((c) => alive && setClasses(c))
-      .catch(() => alive && setClasses({ classes: [], synthetic: false }))
+      .catch((e) => {
+        if (!alive) return
+        if (e instanceof AuthError) return onAuthLost()
+        setClasses({ classes: [], synthetic: false })
+      })
     return () => {
       alive = false
     }
-  }, [api, day])
+  }, [api, day, user, onAuthLost])
 
   const run = useCallback(
     async (req) => {
@@ -172,6 +264,7 @@ export default function App() {
           }
         }
       } catch (e) {
+        if (e instanceof AuthError) return onAuthLost()
         setResult(null)
         setError(e)
         setLastExchange({ request: req, error: e.message })
@@ -179,7 +272,7 @@ export default function App() {
         setLoading(false)
       }
     },
-    [api],
+    [api, onAuthLost],
   )
 
   const runPicker = (d = day, l = lop) => d && run({ day: d, lop: l || null })
@@ -286,6 +379,49 @@ export default function App() {
   const notes = result?.notes || []
   const showBar = page === 'prebrief' && isOk && !loading && !error && draftState !== 'dismissed'
 
+  // Menu Demo dùng được cả ở màn đăng nhập (để đổi Mock ↔ Live khi BE chưa chạy)
+  const drawer = (
+    <DemoDrawer
+      open={drawerOpen}
+      onClose={closeDrawer}
+      config={config}
+      onConfig={changeConfig}
+      api={api}
+      lastExchange={lastExchange}
+      onRunScenario={(req) => {
+        setDrawerOpen(false)
+        if (!user) return setAuthNotice({ tone: 'info', text: 'Đăng nhập trước rồi chạy kịch bản.' })
+        navigate('prebrief')
+        if (req.text) setText(req.text)
+        else {
+          setText('')
+          if (req.day) {
+            setDay(req.day)
+            setLop(req.lop || '')
+          }
+        }
+        run(req)
+      }}
+    />
+  )
+
+  if (user === undefined) {
+    return (
+      <div className="flex min-h-screen items-center justify-center text-ink-3" role="status">
+        Đang kiểm phiên đăng nhập…
+      </div>
+    )
+  }
+
+  if (user === null) {
+    return (
+      <>
+        <LoginPage mode={config.mode} notice={authNotice} onLogin={login} onOpenDemo={() => setDrawerOpen(true)} />
+        {drawer}
+      </>
+    )
+  }
+
   return (
     <div className="flex min-h-screen">
       <Sidebar page={page} onNavigate={navigate} inboxCount={approved.length} />
@@ -298,6 +434,8 @@ export default function App() {
             page={page}
             onNavigate={navigate}
             inboxCount={approved.length}
+            user={user}
+            onLogout={logout}
           />
 
           <main className="mt-6 grid gap-5">
@@ -451,27 +589,7 @@ export default function App() {
         </div>
       </div>
 
-      <DemoDrawer
-        open={drawerOpen}
-        onClose={closeDrawer}
-        config={config}
-        onConfig={changeConfig}
-        api={api}
-        lastExchange={lastExchange}
-        onRunScenario={(req) => {
-          setDrawerOpen(false)
-          navigate('prebrief')
-          if (req.text) setText(req.text)
-          else {
-            setText('')
-            if (req.day) {
-              setDay(req.day)
-              setLop(req.lop || '')
-            }
-          }
-          run(req)
-        }}
-      />
+      {drawer}
 
       {presenting && isOk && (
         <Presenter
