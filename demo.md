@@ -2,6 +2,7 @@
 
 Lát cắt (spec.md §4): Lab Coach chọn **một Day (và lớp)** → hệ thống gom câu học viên hay sai thành **kế hoạch chữa 10 phút** → giảng viên **duyệt** → hỏi thêm chatbot về **chính bản tin đó**.
 Số trong demo là data thật (`answers.csv` của BTC, lần trả lời đầu). Riêng phân lớp H201 / H202 là **giả lập**.
+Video mẫu quay đúng kịch bản này: [`demo/prebrief-demo.webm`](demo/prebrief-demo.webm) (1:53, model thật). Quay lại: xem đầu file `demo/record_demo.js`.
 
 ## 0. Chuẩn bị (làm trước khi lên trình bày)
 

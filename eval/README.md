@@ -34,7 +34,7 @@ Dataset nào, xử lý gì: tóm 2–3 dòng từ `data/DATA_CARD.md`.
 
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
-| 1 | | | | __/__ | | |
+| 1 | `run-1@20261128-095337` | gpt-6-luna (openai) | Workflow spec §4: chặn đầu vào + tách Day/lớp bằng regex, `get_wrong_answers` đọc `data/wrong_answers_summary.json`, 1 lần gọi model gom nhóm lỗi, code kiểm trích dẫn. Bộ 25 câu | 22/25 | 88% | **Chưa**: ≥ 85% chung đạt, nhưng tu_choi 6/7 (B25 không từ chối giải bài) — chuẩn đòi 100% |
 | 2 | | | | __/__ | | |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.

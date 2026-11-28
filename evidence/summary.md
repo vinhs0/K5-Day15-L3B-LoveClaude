@@ -46,7 +46,32 @@
 
 ## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
 
-Hiện là **ví dụ từ data** (mã đã ẩn danh). Sau phỏng vấn, thêm ≥2 trích dẫn nguyên văn từ P1–P3.
+**Chưa có câu nói nguyên văn do người dùng tự viết:** câu 5 (tự mô tả) của khảo sát trống 21/21, và phỏng vấn đã hẹn (bảng Lịch hẹn cuối file) nhưng **chưa có ghi chép** `evidence/interviews/P*.md`. Vì vậy mục này dùng (a) ví dụ nguyên văn từ dữ liệu và (b) câu trả lời nguyên văn trong khảo sát (lựa chọn người trả lời đã tích). **Còn thiếu:** ≥2 trích dẫn nguyên văn từ phỏng vấn P1–P3.
+
+### 3a. Ví dụ nguyên văn từ data — đúng bài toán đã chọn (G1)
+
+Nguồn: `answers.csv` (data BTC), lần trả lời đầu (`lan_thu = 1`) của câu có chấm. Ghi mã dòng `id`, không ghi mã học viên. Số `sai/N` chạy lại bằng `python evidence/scripts/teacher_wrong_answers.py`; cột "không làm lại" đếm từ cùng file (người sai lần đầu không có lượt `lan_thu ≥ 2` cho câu đó).
+
+1. `A00515` · `d04-on-cot-hai` (bài ôn cuối ngày Day04, kc `cot_task_fit`): `lan_thu=1, was_correct=False`. Câu này sai **11/27** lần đầu, nhiều nhất Day04; 11/11 người sai không làm lại.
+2. `A00611` · `d01-on-chatbot-la-ung-dung` (kc `chatbot_is_app_around_model`): `lan_thu=1, was_correct=False`. Câu sai **16/41**, nhiều nhất Day01; 16/16 không làm lại.
+3. `A03477` · `d05-on-cot-canvas` (kc `ai_product_canvas`): `lan_thu=1, was_correct=False`. Câu sai **12/15** (80%) ở Day05; 12/12 không làm lại.
+4. `A03127` · `d04-on-phan-constraints` (kc `system_prompt_contract`): `lan_thu=1, was_correct=False`. Câu sai **9/27**; 9/9 không làm lại.
+5. `A01233` · `lab:d04-lab-soi-system-prompt:xep-phan` (mini-lab, kc `system_prompt_antipatterns`): `lan_thu=1, was_correct=False`. Câu sai **5/7**: tỉ lệ cao nhưng N < 10, nên bản tin phải gắn cờ ít bài nộp; 4/5 không làm lại.
+6. `A01979` · `d07-on-mo-ta-tool` (kc `tool_definition_context_cost`): `lan_thu=1, was_correct=False`. Câu sai **6/10**, N đúng bằng ngưỡng 10.
+
+Đọc chung: lỗi tập trung ở vài câu mỗi Day, và người sai gần như không tự làm lại (cả data: 422/424 lượt sai lần đầu không có lần đúng sau). Việc chữa chỉ xảy ra nếu người đứng lớp biết câu nào.
+
+### 3b. Câu trả lời nguyên văn trong khảo sát Lab Coach / Key Coach
+
+Nguồn: `evidence/survey/results.csv` (n = 21, 27/11). Chữ của lựa chọn do nhóm soạn trong form (`evidence/survey/questions.md`); "nguyên văn" ở đây là đúng tổ hợp lựa chọn người đó đã tích, chép nguyên từ file.
+
+1. **R05** (Lab Coach phụ trách buổi LAB (L3A / L3B)), câu 3: "Không có chỗ xem thống kê câu học viên làm sai trước buổi, Chỉ thấy điểm/tiến độ chung, không rõ cụ thể sai câu nào hay ý kiến thức nào, Vào đầu buổi mới hỏi nhanh cả lớp (giơ tay / chat) hoặc vào bài Lab thấy kẹt mới biết". Câu 4: "Trên 20 phút (làm lẹm sang thời gian phần chính / bài Lab)".
+2. **R02** (Lab Coach phụ trách buổi LAB (L3A / L3B)), câu 3: "Không có chỗ xem thống kê câu học viên làm sai trước buổi, Tự lọc file / tự mở lại bài pre-class & slide để đoán chỗ hay sai". Câu 4: "10–20 phút".
+3. **R04** (Lab Coach phụ trách buổi LAB (L3A / L3B)), câu 4: "Trên 20 phút (làm lẹm sang thời gian phần chính / bài Lab)". Câu 3: "Tự lọc file / tự mở lại bài pre-class & slide để đoán chỗ hay sai, Dựa kinh nghiệm cá nhân từ buổi/khoá trước Được TA / Key Coach / Ban đào tạo báo trước tình hình lớp, Vào đầu buổi mới hỏi nhanh cả lớp (giơ tay / chat) hoặc vào bài Lab thấy kẹt mới biết".
+4. **R01** (Lab Coach phụ trách buổi LAB (L3A / L3B)), câu 2: "Không nắm rõ trước buổi học viên đã học pre-class đến đâu hoặc đang hiểu sai phần nào, Trình độ học viên trong lớp chênh lệch lớn, khó chọn tốc độ giảng / hỗ trợ, Học viên kẹt cùng một lỗi cơ bản khi làm bài Lab, phải giải thích lặp lại nhiều lần". Câu 3: "Không có chỗ xem thống kê câu học viên làm sai trước buổi, Chỉ thấy điểm/tiến độ chung, không rõ cụ thể sai câu nào hay ý kiến thức nào".
+5. **R03** (Key Coach / Day Lead / Trợ giảng (TA)), câu 2: "Không nắm rõ trước buổi học viên đã học pre-class đến đâu hoặc đang hiểu sai phần nào, Khó theo dõi tiến độ làm bài và chấm / góp ý kịp cho số lượng học viên đông". Câu 3: "Không có chỗ xem thống kê câu học viên làm sai trước buổi". Câu 4: "5–10 phút".
+
+### 3c. Ví dụ data của các hướng đã loại (giữ để đối chiếu, không dùng cho G1)
 
 1. L0002: mở 1 video Day01, xong 0/5 module, không quay lại từ Day03. Nguồn: `mining/h3-completion.md` §4.
 2. L0004: video `d01-r1-v01` xem 0/344 giây, rời tab 3 lần. Nguồn: như trên.
